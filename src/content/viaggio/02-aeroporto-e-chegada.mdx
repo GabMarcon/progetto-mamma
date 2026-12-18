@@ -1,0 +1,77 @@
+---
+title: "Chegada: Aeroporto, Imigração e Ida ao Centro"
+order: 2
+cityContext: "Roma Fiumicino (FCO) & Milão Malpensa (MXP)"
+situation: "Controle de passaporte, retirada de bagagem, trem expresso e táxi oficial"
+summary: "Como responder com tranquilidade na imigração, encontrar sua mala e pegar o trem ou táxi oficial até o hotel."
+estimatedMinutes: 10
+quizSlug: "aeroporto_e_chegada"
+---
+
+import ExampleCard from '@/components/study/ExampleCard';
+import DialogueBox from '@/components/study/DialogueBox';
+import GoldenTip from '@/components/study/GoldenTip';
+
+O primeiro contato real com o italiano acontece assim que o avião pousa! Conhecer as placas do aeroporto e as 3 ou 4 perguntas clássicas da imigração deixa a chegada leve e tranquila.
+
+## Placas Essenciais no Desembarque
+
+| Placa em Italiano | O que significa |
+| :--- | :--- |
+| **Arrivi / Partenze** | Desembarque (Chegadas) / Embarque (Partidas) |
+| **Controllo Passaporti** | Controle de Passaportes / Imigração |
+| **Ritiro Bagagli / Nastro** | Retirada de Bagagens / Esteira (*Nastro 4*) |
+| **Dogana (Nulla da dichiarare)** | Alfândega (Nada a declarar — saída verde) |
+| **Uscita / Stazione Ferroviaria** | Saída / Estação de Trem do Aeroporto |
+
+<DialogueBox
+  client:load
+  title="No Controle de Passaportes"
+  location="Aeroporto di Roma Fiumicino"
+  lines={[
+    {
+      speaker: "Agente de Imigração",
+      role: "local",
+      it: "Buongiorno. Passaporto, per favore. Qual è il motivo del viaggio?",
+      pt: "Bom dia. Passaporte, por favor. Qual é o motivo da viagem?",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Buongiorno! Sono qui per turismo, in vacanza.",
+      pt: "Bom dia! Estou aqui a turismo, de férias.",
+    },
+    {
+      speaker: "Agente de Imigração",
+      role: "local",
+      it: "Quanto tempo rimane in Italia e dove alloggia?",
+      pt: "Quanto tempo permanece na Itália e onde vai se hospedar?",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Rimango due settimane. Ho la prenotazione dell'albergo e il biglietto di ritorno.",
+      pt: "Fico duas semanas. Tenho a reserva do hotel e a passagem de volta.",
+    },
+  ]}
+/>
+
+## Saindo do Aeroporto Rumo ao Hotel
+
+Em Roma (Fiumicino), o trem **Leonardo Express** leva 32 minutos direto até a estação central **Roma Termini**. Se preferir táxi, procure sempre a fila oficial placa **TAXI** (carros brancos com tarifa fixa para o centro):
+
+<ExampleCard
+  client:load
+  it="Mi scusi, da dove parte il treno Leonardo Express per Roma Termini?"
+  pt="Com licença, de onde parte o trem Leonardo Express para Roma Termini?"
+/>
+
+<ExampleCard
+  client:load
+  it="Buongiorno! Dobbiamo andare a questo indirizzo in centro. Accetta la carta di credito?"
+  pt="Bom dia! Precisamos ir para este endereço no centro. Aceita cartão de crédito?"
+/>
+
+<GoldenTip title="Dica de Ouro: Táxis Oficiais nos Aeroportos">
+  Nunca aceite convites de motoristas abordando dentro do saguão (*“Taxi, signora?”*). Siga sempre a placa oficial **TAXI** até a fila externa: tanto em Roma quanto em Milão há **tarifa fixa tabelada** estampada na porta do carro oficial!
+</GoldenTip>

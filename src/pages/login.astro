@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const errorParam = Astro.url.searchParams.get('error');
+const errorMessages: Record<string, string> = {
+  invalid_credentials: 'E-mail ou senha incorretos. Confira os dados e tente novamente.',
+  missing_fields: 'Por favor, preencha o e-mail e a senha.',
+  server_error: 'Não foi possível conectar agora. Tente novamente em instantes.',
+};
+
+const errorMessage = errorParam ? errorMessages[errorParam] ?? errorMessages.server_error : null;
+---
+
+<BaseLayout title="Entrar">
+  <div class="min-h-dvh flex flex-col justify-center items-center px-4 py-10 bg-crema">
+    <div class="w-full max-w-md rounded-3xl bg-white border border-stone-200/90 shadow-lg overflow-hidden animate-fade-in">
+      <div class="tricolore-bar h-2 w-full"></div>
+
+      <div class="p-7 sm:p-9">
+        <div class="text-center mb-7">
+          <div class="w-14 h-14 rounded-2xl bg-bosco text-white font-serif font-bold text-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">
+            PM
+          </div>
+          <span class="text-xs font-bold uppercase tracking-widest text-bosco">
+            Espaço Exclusivo
+          </span>
+          <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">
+            Bentornata, Adriana!
+          </h1>
+          <p class="text-sm text-stone-600 mt-2">
+            Entre na sua conta para continuar seus estudos rumo à Itália com todo o progresso salvo.
+          </p>
+        </div>
+
+        {
+          errorMessage && (
+            <div
+              role="alert"
+              class="mb-5 rounded-xl bg-terracotta-soft border border-red-200 px-4 py-3 text-sm font-medium text-terracotta"
+            >
+              {errorMessage}
+            </div>
+          )
+        }
+
+        <form action="/api/auth/login" method="POST" class="space-y-5">
+          <div>
+            <label for="email" class="block text-sm font-bold text-stone-800 mb-1.5">
+              Seu E-mail
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="adriana@progettomamma.it"
+              class="w-full rounded-xl border border-stone-300 bg-crema/40 px-4 py-3.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-bosco focus:bg-white focus:outline-none focus:ring-2 focus:ring-bosco/20 transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="password" class="block text-sm font-bold text-stone-800 mb-1.5">
+              Sua Senha
+            </label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-stone-300 bg-crema/40 pl-4 pr-20 py-3.5 text-base text-stone-900 placeholder:text-stone-400 focus:border-bosco focus:bg-white focus:outline-none focus:ring-2 focus:ring-bosco/20 transition-all"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-bosco hover:text-bosco-hover px-2 py-1 rounded-md bg-bosco-soft cursor-pointer"
+              >
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-bosco hover:bg-bosco-hover active:scale-[0.99] text-white font-bold text-base py-3.5 px-6 shadow-sm transition-all cursor-pointer"
+          >
+            Entrar no Progetto Mamma
+          </button>
+        </form>
+
+        <p class="text-center text-xs text-stone-500 mt-7">
+          Feito com ❤️ especialmente para a melhor mãe do mundo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password') as HTMLInputElement | null;
+
+    if (toggleBtn && passwordInput) {
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleBtn.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,22 +1,32 @@
-# Progetto Mamma
+# Progetto Mamma 2.0 — Italiano per Adriana
 
-Este é um site de estudos da língua italiana, criado com muito carinho para a minha mãe. O objetivo é fornecer um ambiente simples e focado para ela praticar o que aprendeu e testar seus conhecimentos através de quizzes interativos.
+Plataforma pessoal e privada de estudos da língua italiana e guia prático de viagem à Itália, construída especialmente para a **Adriana** com **Astro SSR**, **Tailwind CSS**, **React** e **Supabase**.
 
-## Sobre o Projeto
+## Funcionalidades Principais
 
-O site foi construído do zero como um presente e uma ferramenta de aprendizado. O que começou com os tópicos essenciais do nível A2, evoluiu para uma plataforma de estudos mais completa, que agora abrange conceitos intermediários e avançados (nível B1/B2), acompanhando o progresso e o desafio da aluna.
+- **Autenticação Privada & Progresso na Nuvem (Supabase):** Sessão persistente via cookies SSR, sincronizando lições concluídas, notas de quizzes, ofensiva diária (*streak*), caderno de revisão e frases favoritas entre **notebook** e **celular**.
+- **Duas Trilhas Completas (20 Módulos em MDX):**
+  - **Pronta per l'Italia (8 etapas):** Cortesia & `Lei` formal, aeroporto/imigração, trens (*Frecciarossa/Italo*), bares/cafés/gelaterias, restaurantes/trattorias, hotel, direções/museus e compras/farmácia.
+  - **Gramática & Fluência A2 → B2 (12 módulos):** Os 10 módulos originais revisados + novos módulos dedicados a *Pronomi Diretti, Indiretti e Combinati* e às partículas *Ci e Ne*.
+- **Áudio Italiano (`it-IT`) em Tudo:** Botões **🔊 Ouvir** (velocidade natural) e **🐢 Lento** em frases, diálogos, tabelas, Guia de Bolso e correção dos exercícios.
+- **Motor de Exercícios Multi-Formato (20 Quizzes / 160 Questões):**
+  - Múltipla escolha com explicação detalhada e áudio da frase completa.
+  - Ordenação de blocos de palavras para montar frases em italiano.
+  - Simulador de diálogos reais na Itália.
+  - Exercícios de compreensão auditiva (*Treino de Ouvido*).
+  - Atalhos de teclado no notebook (`1`–`4`, `R`, `Enter`).
+- **Caderno de Revisão Inteligente:** Erros são guardados automaticamente no banco e saem da fila pendente ao serem acertados 2 vezes seguidas.
+- **Guia de Bolso (PWA Mobile-First):** Busca instantânea em português/italiano e aba de frases favoritas (`⭐`) pronta para instalar na tela inicial do celular.
 
-## Funcionalidades
+## Como Executar Localmente
 
-### Conteúdo e Aprendizado
-
-- **10 Módulos de Estudo:** Material de estudo aprofundado que vai da base do A2 até tópicos complexos do nível B1/B2.
-- **10 Quizzes de Desafio:** Um total de 100 perguntas elaboradas para testar não apenas a gramática, mas a lógica e a interpretação da língua.
-- **Feedback Instantâneo:** Cada uma das 100 perguntas possui uma explicação clara do porquê da resposta correta.
-
-### Interface e Experiência do Usuário
-
-- **Barra de Progresso Interativa:** Uma barra segmentada que mostra o progresso, colorindo cada resposta de verde (correta) ou vermelho (incorreta).
-- **Gamificação Motivacional:** Um contador de pontos animado e uma celebração com confetes para pontuações altas.
-- **Microinterações:** Efeitos sutis de hover e clique em botões que tornam a interface mais viva e responsiva.
-- **Navegação Suave:** Transições de página com um efeito de fade-in.
+1. Certifique-se de que o arquivo `.env` contém `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+2. Instale as dependências (caso ainda não estejam instaladas):
+   ```bash
+   npm install
+   ```
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+4. Acesse `http://localhost:4321`.

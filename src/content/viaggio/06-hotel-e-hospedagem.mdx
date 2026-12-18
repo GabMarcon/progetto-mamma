@@ -1,0 +1,77 @@
+---
+title: "Hotel, Check-in e Conforto no Quarto"
+order: 6
+cityContext: "Hotéis e B&Bs na Itália"
+situation: "Check-in, taxa turística, café da manhã, Wi-Fi, pedidos no quarto e guardar malas"
+summary: "Tudo o que você precisa para fazer check-in e check-out sem dúvidas, resolver qualquer detalhe do quarto e deixar as malas guardadas."
+estimatedMinutes: 10
+quizSlug: "hotel_hospedagem"
+---
+
+import ExampleCard from '@/components/study/ExampleCard';
+import DialogueBox from '@/components/study/DialogueBox';
+import GoldenTip from '@/components/study/GoldenTip';
+
+Nos hotéis italianos (*alberghi*) e *Bed & Breakfast*, o atendimento costuma ser muito acolhedor — especialmente quando você já chega cumprimentando e apresentando sua reserva em italiano!
+
+## Vocabulário Essencial do Hotel
+
+| Termo Italiano | O que significa |
+| :--- | :--- |
+| **La prenotazione** | A reserva (*Ho una prenotazione a nome di Adriana*) |
+| **La camera matrimoniale / doppia** | Quarto com cama de casal / duas camas de solteiro |
+| **La tassa di soggiorno** | Taxa municipal de turismo (paga por noite no hotel) |
+| **La colazione è inclusa?** | O café da manhã está incluído? |
+| **L'ascensore / Il piano** | O elevador / O andar (*secondo piano*) |
+| **Il deposito bagagli** | Guarda-malas do hotel (para passear leve antes do trem!) |
+| **L'asciugamano / Il cuscino** | A toalha / O travesseiro |
+
+<DialogueBox
+  client:load
+  title="Fazendo Check-in e Guardando as Malas"
+  location="Albergo a Venezia"
+  lines={[
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Buongiorno! Ho una prenotazione per tre notti a nome di Adriana.",
+      pt: "Bom dia! Tenho uma reserva para três noites em nome de Adriana.",
+    },
+    {
+      speaker: "Receptionist",
+      role: "local",
+      it: "Benvenuta, signora Adriana! Posso avere i documenti, per favore? La camera sarà pronta tra mezz'ora.",
+      pt: "Bem-vinda, senhora Adriana! Posso ver os documentos, por favor? O quarto ficará pronto em meia hora.",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Ecco il passaporto. Possiamo lasciare le valigie qui nel deposito bagagli nel frattempo?",
+      pt: "Aqui está o passaporte. Podemos deixar as malas aqui no guarda-malas enquanto isso?",
+    },
+    {
+      speaker: "Receptionist",
+      role: "local",
+      it: "Certo! E Le ricordo che la colazione è servita dalle sette alle dieci al primo piano.",
+      pt: "Claro! E lembro à senhora que o café da manhã é servido das sete às dez no primeiro andar.",
+    },
+  ]}
+/>
+
+## Pedidos Úteis durante a Estadia
+
+<ExampleCard
+  client:load
+  it="Mi scusi, qual è la password del Wi-Fi? E potremmo avere un altro asciugamano in camera?"
+  pt="Com licença, qual é a senha do Wi-Fi? E poderíamos ter mais uma toalha no quarto?"
+/>
+
+<ExampleCard
+  client:load
+  it=" L'aria condizionata non funziona bene in camera duecentoquattro. Può mandare qualcuno a controllare?"
+  pt="O ar-condicionado não está funcionando bem no quarto 204. Pode mandar alguém verificar?"
+/>
+
+<GoldenTip title="Dica de Ouro: 'Primo Piano' na Itália!">
+  Assim como na Europa, na Itália o andar da rua é o **piano terra** (térreo, botão `0` ou `T` no elevador). O **primo piano** (botão `1`) é o nosso primeiro andar **acima** do térreo!
+</GoldenTip>

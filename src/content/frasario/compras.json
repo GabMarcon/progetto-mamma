@@ -1,0 +1,38 @@
+{
+  "title": "Compras & Tax Free",
+  "order": 5,
+  "icon": "shopping-bag",
+  "description": "Olhar vitrines, tamanhos, provador e reembolso de impostos.",
+  "phrases": [
+    {
+      "id": "shop-1",
+      "it": "Do solo un'occhiata, grazie!",
+      "pt": "Estou só dando uma olhadinha, obrigada!",
+      "context": "Ao entrar numa loja sem pressa"
+    },
+    {
+      "id": "shop-2",
+      "it": "Quanto costa questo, per favore?",
+      "pt": "Quanto custa isto, por favor?",
+      "context": "Consultando preço na vitrine ou feira"
+    },
+    {
+      "id": "shop-3",
+      "it": "Posso provarlo? Dov'è il camerino?",
+      "pt": "Posso experimentá-lo? Onde fica o provador?",
+      "context": "Para peças femininas: 'Posso provarla?'"
+    },
+    {
+      "id": "shop-4",
+      "it": "Avete una taglia più grande / più piccola?",
+      "pt": "Vocês têm um tamanho maior / menor?",
+      "context": "Para sapatos, troque 'una taglia' por 'un numero'"
+    },
+    {
+      "id": "shop-5",
+      "it": "Fate il modulo per il Tax Free?",
+      "pt": "Vocês fazem o formulário para o Tax Free?",
+      "context": "Antes de pagar compras acima de ~€70"
+    }
+  ]
+}

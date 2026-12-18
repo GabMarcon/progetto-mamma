@@ -1,0 +1,149 @@
+{
+  "title": "O Condicional e o Período Ipotético",
+  "track": "grammatica",
+  "order": 10,
+  "description": "Pedidos gentis, conselhos e hipóteses com \"Se + Congiuntivo + Condizionale\".",
+  "relatedLessonSlug": "10-condizionale-e-periodo-ipotetico",
+  "questions": [
+    {
+      "id": "condizionale_presente-1",
+      "type": "multiple_choice",
+      "prompt": "Se ______ tempo, ______ a trovarti.",
+      "italianAudio": "Se avessi tempo, verrei a trovarti.",
+      "options": [
+        "avessi, verrei",
+        "avrei, venissi",
+        "avevo, verrei",
+        "avessi, venivo"
+      ],
+      "answer": "avessi, verrei",
+      "explanation": "Este é o 'Periodo Ipotetico della possibilità' (tipo 2). A condição 'Se...' usa o Congiuntivo Imperfetto (<b>avessi</b>), e a consequência usa o Condizionale Presente (<b>verrei</b>)."
+    },
+    {
+      "id": "condizionale_presente-2",
+      "type": "multiple_choice",
+      "prompt": "Scusi, ______ dirmi che ore sono?",
+      "italianAudio": "Scusi, saprebbe dirmi che ore sono?",
+      "options": [
+        "sapesse",
+        "sa",
+        "saprà",
+        "saprebbe"
+      ],
+      "answer": "saprebbe",
+      "explanation": "Para um pedido muito formal e educado, usa-se o Condicional de 'sapere': <b>saprebbe</b>. É mais polido que 'sa'."
+    },
+    {
+      "id": "condizionale_presente-3",
+      "type": "multiple_choice",
+      "prompt": "Al posto loro, non ______ quella decisione affrettata.",
+      "italianAudio": "Al posto loro, non avrei preso quella decisione affrettata.",
+      "options": [
+        "avrei preso",
+        "prenderei",
+        "avessi preso",
+        "prendevo"
+      ],
+      "answer": "avrei preso",
+      "explanation": "Desafio! A ação se refere a uma decisão já tomada no passado. Portanto, é um conselho sobre o passado, usando o Condicional Passado: <b>avrei preso</b>."
+    },
+    {
+      "id": "condizionale_presente-4",
+      "type": "multiple_choice",
+      "prompt": "Mi ______ un grande favore se tu ______ silenzio.",
+      "italianAudio": "Mi faresti un grande favore se tu facessi silenzio.",
+      "options": [
+        "faresti, fai",
+        "fai, facessi",
+        "faresti, facessi",
+        "facessi, faresti"
+      ],
+      "answer": "faresti, facessi",
+      "explanation": "Outro período ipotético. A consequência é expressa com o Condicional ('tu mi <b>faresti</b> un favore'), e a condição hipotética com o Congiuntivo Imperfetto ('se tu <b>facessi</b> silenzio')."
+    },
+    {
+      "id": "condizionale_presente-5",
+      "type": "multiple_choice",
+      "prompt": "Non ______ mai immaginare una vita senza musica.",
+      "italianAudio": "Non potrei mai immaginare una vita senza musica.",
+      "options": [
+        "potrei",
+        "posso",
+        "potessi",
+        "potrò"
+      ],
+      "answer": "potrei",
+      "explanation": "Expressa uma impossibilidade hipotética. O Condicional de 'potere' para 'io' é <b>potrei</b>."
+    },
+    {
+      "id": "condizionale_presente-6",
+      "type": "multiple_choice",
+      "prompt": "Se fossi in te, gliene ______ subito.",
+      "italianAudio": "Se fossi in te, gliene parlerei subito.",
+      "options": [
+        "parlassi",
+        "parlo",
+        "parlerei",
+        "avrò parlato"
+      ],
+      "answer": "parlerei",
+      "explanation": "A expressão 'Se fossi in te' (Se eu fosse você) sempre introduz uma consequência no Condicional Presente: <b>parlerei</b>."
+    },
+    {
+      "id": "condizionale_presente-7",
+      "type": "multiple_choice",
+      "prompt": "Sapevo che ______ d'accordo con me.",
+      "italianAudio": "Sapevo che saresti stato d'accordo con me.",
+      "options": [
+        "eri",
+        "fossi",
+        "saresti",
+        "saresti stato"
+      ],
+      "answer": "saresti stato",
+      "explanation": "Este é o 'futuro no passado'. Do ponto de vista do passado ('Sapevo'), a concordância era uma ação futura. Usa-se o Condicional Passado: <b>saresti stato</b>."
+    },
+    {
+      "id": "condizionale_presente-8",
+      "type": "multiple_choice",
+      "prompt": "Cosa ______ senza di me?",
+      "italianAudio": "Cosa faresti senza di me?",
+      "options": [
+        "fai",
+        "facessi",
+        "faresti",
+        "farai"
+      ],
+      "answer": "faresti",
+      "explanation": "Pergunta retórica que implica uma condição ('se eu não estivesse aqui'). A forma correta é o Condicional: <b>faresti</b>."
+    },
+    {
+      "id": "condizionale_presente-9",
+      "type": "multiple_choice",
+      "prompt": "Se vincessi alla lotteria, ______ il giro del mondo e non ______ più.",
+      "italianAudio": "Se vincessi alla lotteria, farei il giro del mondo e non lavorerei più.",
+      "options": [
+        "facessi, lavorassi",
+        "farò, lavorerò",
+        "farei, lavorassi",
+        "farei, lavorerei"
+      ],
+      "answer": "farei, lavorerei",
+      "explanation": "Outro período ipotético (tipo 2). A condição está no Congiuntivo ('vincessi'), então ambas as consequências devem estar no Condicional: <b>farei, lavorerei</b>."
+    },
+    {
+      "id": "condizionale_presente-10",
+      "type": "multiple_choice",
+      "prompt": "Te lo ______ se lo sapessi, ma non ne ho idea.",
+      "italianAudio": "Te lo direi se lo sapessi, ma non ne ho idea.",
+      "options": [
+        "diresti",
+        "dicessi",
+        "dici",
+        "direi"
+      ],
+      "answer": "direi",
+      "explanation": "A frase completa seria: 'Te lo <b>direi</b> se lo <b>sapessi</b>'. A parte que falta é a consequência da hipótese, que usa o Condicional."
+    }
+  ]
+}

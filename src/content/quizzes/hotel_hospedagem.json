@@ -1,0 +1,92 @@
+{
+  "title": "Hotel, Check-in e Conforto no Quarto",
+  "track": "viaggio",
+  "order": 6,
+  "description": "Pratique o check-in, depósito de bagagem, horários do café da manhã e pequenos pedidos à recepção.",
+  "relatedLessonSlug": "06-hotel-e-hospedagem",
+  "questions": [
+    {
+      "id": "viaggio-hotel-1",
+      "type": "word_order",
+      "promptPt": "Bom dia! Tenho uma reserva em nome de Adriana.",
+      "words": ["Buongiorno!", "Ho", "una", "prenotazione", "a", "nome", "di", "Adriana."],
+      "answerIt": "Buongiorno! Ho una prenotazione a nome di Adriana.",
+      "explanation": "A expressão padrão em qualquer hotel ou restaurante italiano é <b>a nome di...</b> ('em nome de...')."
+    },
+    {
+      "id": "viaggio-hotel-2",
+      "type": "listening",
+      "prompt": "Ouça a informação dada pela recepcionista durante o seu check-in:",
+      "audioTextIt": "La Sua camera è la trecentodue, al terzo piano. La colazione è servita dalle sette alle dieci.",
+      "transcriptPt": "O seu quarto é o 302, no terceiro andar. O café da manhã é servido das sete às dez.",
+      "options": [
+        "Quarto 302 no 3º andar, com café da manhã das 7h às 10h.",
+        "Quarto 203 no térreo, sem café da manhã incluído.",
+        "O quarto só estará disponível depois das 19h.",
+        "A senha do Wi-Fi é 302710."
+      ],
+      "answer": "Quarto 302 no 3º andar, com café da manhã das 7h às 10h.",
+      "explanation": "<b>Trecentodue</b> = 302; <b>terzo piano</b> = 3º andar; <b>la colazione</b> = café da manhã!"
+    },
+    {
+      "id": "viaggio-hotel-3",
+      "type": "dialogue",
+      "context": "No último dia em Florença, você fez o check-out às 10h, mas seu trem só sai às 16h.",
+      "speakerName": "Receptionist",
+      "speakerLineIt": "Tutto a posto con il check-out, signora Adriana. A che ora parte il vostro treno?",
+      "speakerLinePt": "Tudo certo com o check-out, senhora Adriana. A que horas parte o trem de vocês?",
+      "options": [
+        "Alle sedici! Possiamo lasciare le valigie nel deposito bagagli fino alle tre?",
+        "Vorrei cambiare camera adesso, per favore.",
+        "Acqua naturale e due cappuccini.",
+        "Giri a sinistra dopo il ponte."
+      ],
+      "answer": "Alle sedici! Possiamo lasciare le valigie nel deposito bagagli fino alle tre?",
+      "explanation": "Quase todos os hotéis italianos guardam suas malas gratuitamente após o check-out: basta perguntar <b>Possiamo lasciare le valigie nel deposito bagagli?</b>"
+    },
+    {
+      "id": "viaggio-hotel-4",
+      "type": "multiple_choice",
+      "prompt": "No check-out, o hotel cobra alguns euros por diária e por pessoa referentes à 'Tassa di soggiorno'. Do que se trata?",
+      "italianAudio": "La tassa di soggiorno è richiesta dal comune.",
+      "options": [
+        "É o imposto municipal oficial de turismo cobrado pelas prefeituras italianas.",
+        "É uma multa por usar o elevador.",
+        "É a cobrança pelo uso do Wi-Fi.",
+        "É a gorjeta obrigatória da camareira."
+      ],
+      "answer": "É o imposto municipal oficial de turismo cobrado pelas prefeituras italianas.",
+      "explanation": "A <b>tassa di soggiorno</b> é a taxa turística municipal oficial (varia conforme a cidade e a categoria do hotel, geralmente entre €3 e €7 por noite)."
+    },
+    {
+      "id": "viaggio-hotel-5",
+      "type": "dialogue",
+      "context": "Você liga para a recepção pedindo um item extra para o quarto.",
+      "speakerName": "Receptionist",
+      "speakerLineIt": "Reception, buonasera! Come posso aiutarLa?",
+      "speakerLinePt": "Recepção, boa noite! Como posso ajudá-la?",
+      "options": [
+        "Buonasera! Potremmo avere un cuscino e un asciugamano in più in camera, per favore?",
+        "Vorrei due biglietti per il Colosseo.",
+        "Dov'è il binario nove?",
+        "Fate il modulo Tax Free?"
+      ],
+      "answer": "Buonasera! Potremmo avere un cuscino e un asciugamano in più in camera, per favore?",
+      "explanation": "<b>Un cuscino</b> = um travesseiro; <b>un asciugamano</b> = uma toalha; <b>in più</b> = a mais / extra!"
+    },
+    {
+      "id": "viaggio-hotel-6",
+      "type": "multiple_choice",
+      "prompt": "No elevador de um hotel italiano, qual botão normalmente leva de volta ao nível da rua (recepção/térreo)?",
+      "italianAudio": "Scendiamo al piano terra per uscire.",
+      "options": [
+        "Botão '0' ou 'T' (Piano Terra), pois o botão '1' é o primeiro andar acima do térreo.",
+        "Sempre o botão '1'.",
+        "Botão 'S' (Soffitta).",
+        "Botão 'C' (Camera)."
+      ],
+      "answer": "Botão '0' ou 'T' (Piano Terra), pois o botão '1' é o primeiro andar acima do térreo.",
+      "explanation": "Na Itália, o térreo é o <b>Piano Terra (T ou 0)</b>, e o <b>Primo Piano (1)</b> fica um lance acima da rua!"
+    }
+  ]
+}

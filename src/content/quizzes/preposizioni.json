@@ -1,0 +1,149 @@
+{
+  "title": "Preposizioni & Regência Verbal",
+  "track": "grammatica",
+  "order": 3,
+  "description": "Regência dos principais verbos italianos e construções com \"da + infinitivo\".",
+  "relatedLessonSlug": "03-preposizioni",
+  "questions": [
+    {
+      "id": "preposizioni-1",
+      "type": "multiple_choice",
+      "prompt": "Smetti ______ lamentarti ______ tutto e prova ______ essere più positivo.",
+      "italianAudio": "Smetti di lamentarti di tutto e prova a essere più positivo.",
+      "options": [
+        "di, di, a",
+        "a, di, a",
+        "di, per, a",
+        "a, su, di"
+      ],
+      "answer": "di, di, a",
+      "explanation": "A estrutura correta é 'smettere <b>di</b>', 'lamentarsi <b>di</b>' e 'provare <b>a</b>'."
+    },
+    {
+      "id": "preposizioni-2",
+      "type": "multiple_choice",
+      "prompt": "Non sono abituato ______ alzarmi così presto ______ mattina.",
+      "italianAudio": "Non sono abituato ad alzarmi così presto alla mattina.",
+      "options": [
+        "a, la",
+        "di, alla",
+        "ad, la",
+        "ad, alla"
+      ],
+      "answer": "ad, alla",
+      "explanation": "A expressão é 'essere abituato <b>a</b>'. Como a palavra seguinte começa com vogal, usa-se a forma eufônica <b>ad</b>. 'Di mattina' ou '<b>alla</b> mattina' são ambas corretas."
+    },
+    {
+      "id": "preposizioni-3",
+      "type": "multiple_choice",
+      "prompt": "Consiste ______ analizzare i dati e ______ trarre conclusioni.",
+      "italianAudio": "Consiste nell'analizzare i dati e nel trarre conclusioni.",
+      "options": [
+        "in, a",
+        "nell', nel",
+        "ad, a",
+        "di, di"
+      ],
+      "answer": "nell', nel",
+      "explanation": "O verbo 'consistere' rege a preposição <b>in</b>. Como os verbos seguintes estão no infinitivo substantivado, temos IN+LO -> <b>nello</b> (analizzare) e IN+LO -> <b>nel</b> (trarre)."
+    },
+    {
+      "id": "preposizioni-4",
+      "type": "multiple_choice",
+      "prompt": "Ho deciso ______ partecipare ______ conferenza ______ Roma.",
+      "italianAudio": "Ho deciso di partecipare alla conferenza a Roma.",
+      "options": [
+        "a, alla, a",
+        "di, a, di",
+        "di, alla, di",
+        "di, alla, a"
+      ],
+      "answer": "di, alla, a",
+      "explanation": "A estrutura é 'decidere <b>di</b>', 'partecipare <b>a</b>' (a + la conferenza -> <b>alla</b>) e a cidade de destino usa <b>a</b>."
+    },
+    {
+      "id": "preposizioni-5",
+      "type": "multiple_choice",
+      "prompt": "Si è arrabbiato ______ me ______ nessun motivo valido.",
+      "italianAudio": "Si è arrabbiato con me per nessun motivo valido.",
+      "options": [
+        "a, per",
+        "con, di",
+        "con, per",
+        "verso, da"
+      ],
+      "answer": "con, per",
+      "explanation": "A estrutura correta é 'arrabbiarsi <b>con</b> qualcuno' e '<b>per</b> un motivo'."
+    },
+    {
+      "id": "preposizioni-6",
+      "type": "multiple_choice",
+      "prompt": "______ furia ______ scrivere, ho fatto molti errori.",
+      "italianAudio": "Nella furia di scrivere, ho fatto molti errori.",
+      "options": [
+        "In, di",
+        "Per la, a",
+        "Nella, di",
+        "Con, per"
+      ],
+      "answer": "Nella, di",
+      "explanation": "A expressão idiomática é '(essere) <b>in</b> fretta/furia' (IN+LA -> <b>Nella</b>). A preposição que segue é <b>di</b>: 'furia di scrivere'."
+    },
+    {
+      "id": "preposizioni-7",
+      "type": "multiple_choice",
+      "prompt": "È inutile insistere, non riesco ______ fare ______ meno del caffè.",
+      "italianAudio": "È inutile insistere, non riesco a fare a meno del caffè.",
+      "options": [
+        "a, a",
+        "di, di",
+        "a, di",
+        "di, a"
+      ],
+      "answer": "a, a",
+      "explanation": "As expressões são 'riuscire <b>a</b> fare qualcosa' e 'fare <b>a</b> meno di qualcosa'."
+    },
+    {
+      "id": "preposizioni-8",
+      "type": "multiple_choice",
+      "prompt": "______ quanto ne so, il negozio chiude ______ venti minuti.",
+      "italianAudio": "Per quanto ne so, il negozio chiude tra venti minuti.",
+      "options": [
+        "Da, in",
+        "A, fra",
+        "Per, tra",
+        "Secondo, in"
+      ],
+      "answer": "Per, tra",
+      "explanation": "A expressão é '<b>Per</b> quanto ne so' (Pelo que eu sei). Para indicar tempo futuro, usa-se <b>tra</b> ou fra."
+    },
+    {
+      "id": "preposizioni-9",
+      "type": "multiple_choice",
+      "prompt": "Si è laureato ______ medicina ______ pieni voti.",
+      "italianAudio": "Si è laureato in medicina a pieni voti.",
+      "options": [
+        "in, con",
+        "di, a",
+        "a, con",
+        "in, a"
+      ],
+      "answer": "in, a",
+      "explanation": "'Laurearsi' rege a preposição <b>in</b> para a área de estudo. A expressão para notas máximas é '<b>a</b> pieni voti'."
+    },
+    {
+      "id": "preposizioni-10",
+      "type": "multiple_choice",
+      "prompt": "Non c'è niente ______ fare, bisogna adattarsi ______ situazione.",
+      "italianAudio": "Non c'è niente da fare, bisogna adattarsi alla situazione.",
+      "options": [
+        "a, la",
+        "da, alla",
+        "di, la",
+        "da, a"
+      ],
+      "answer": "da, alla",
+      "explanation": "A estrutura é 'niente <b>da</b> fare' (sentido passivo). O verbo 'adattarsi' rege a preposição 'a' (A + LA -> <b>alla</b>)."
+    }
+  ]
+}

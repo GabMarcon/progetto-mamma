@@ -1,0 +1,32 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import PersonalNotebook, { type NotebookNote } from '@/components/caderno/PersonalNotebook';
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+let initialNotes: NotebookNote[] = [];
+
+if (user && supabase) {
+  const { data } = await supabase
+    .from('notebook_notes')
+    .select('id, italian_text, portuguese_text, personal_note, tag, created_at')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false });
+
+  initialNotes = data ?? [];
+}
+---
+
+<AppLayout title="Meu Caderninho" activeSection="caderno">
+  <header class="mb-7">
+    <span class="text-xs font-bold uppercase tracking-widest text-bosco">
+      Suas Palavras & Descobertas
+    </span>
+    <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">Meu Caderninho</h1>
+    <p class="text-stone-600 mt-2">
+      Anote aqui tudo o que aprender no <strong>Duolingo</strong> ou durante seus estudos. Cada frase salva ganha áudio em italiano automaticamente e fica disponível no notebook e no celular!
+    </p>
+  </header>
+
+  <PersonalNotebook client:load initialNotes={initialNotes} />
+</AppLayout>

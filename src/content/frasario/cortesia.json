@@ -1,0 +1,38 @@
+{
+  "title": "Cortesia & Frases Essenciais",
+  "order": 1,
+  "icon": "sparkles",
+  "description": "Cumprimentos e pedidos educados para usar todos os dias na Itália.",
+  "phrases": [
+    {
+      "id": "cort-1",
+      "it": "Buongiorno! / Buonasera!",
+      "pt": "Bom dia! / Boa tarde-noite!",
+      "context": "Ao entrar em qualquer loja, café ou restaurante"
+    },
+    {
+      "id": "cort-2",
+      "it": "Mi scusi, può aiutarmi, per favore?",
+      "pt": "Com licença, pode me ajudar, por favor?",
+      "context": "Abordando alguém na rua ou funcionário"
+    },
+    {
+      "id": "cort-3",
+      "it": "Permesso!",
+      "pt": "Com licença! (pedindo passagem)",
+      "context": "Trens, ônibus, metrô ou ruas cheias"
+    },
+    {
+      "id": "cort-4",
+      "it": "Parla più lentamente, per favore?",
+      "pt": "Pode falar mais devagar, por favor?",
+      "context": "Quando alguém falar rápido demais"
+    },
+    {
+      "id": "cort-5",
+      "it": "Grazie mille, è molto gentile! Arrivederci.",
+      "pt": "Muito obrigada, é muito gentil! Até logo.",
+      "context": "Agradecendo e se despedindo com educação"
+    }
+  ]
+}

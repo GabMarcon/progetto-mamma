@@ -1,0 +1,38 @@
+{
+  "title": "Farmácia & Imprevistos",
+  "order": 6,
+  "icon": "heart-pulse",
+  "description": "Medicamentos simples, sintomas leves e ajuda rápida.",
+  "phrases": [
+    {
+      "id": "farm-1",
+      "it": "Avrei bisogno di qualcosa per il mal di testa.",
+      "pt": "Eu precisaria de algo para dor de cabeça.",
+      "context": "Na farmácia (cruz verde luminosa)"
+    },
+    {
+      "id": "farm-2",
+      "it": "Avete dei cerotti per le vesciche ai piedi?",
+      "pt": "Vocês têm curativos (band-aids) para bolhas nos pés?",
+      "context": "Salva-vidas após caminhar o dia todo!"
+    },
+    {
+      "id": "farm-3",
+      "it": "Ho un po' di mal di stomaco / mal di gola.",
+      "pt": "Estou com um pouco de dor de estômago / dor de garganta.",
+      "context": "Explicando desconforto ao farmacêutico"
+    },
+    {
+      "id": "farm-4",
+      "it": "Come devo prendere questo medicinale?",
+      "pt": "Como devo tomar este medicamento?",
+      "context": "Confirmando posologia"
+    },
+    {
+      "id": "farm-5",
+      "it": "Ho perso il mio passaporto / il mio cellulare. Può aiutarmi?",
+      "pt": "Perdi meu passaporte / meu celular. Pode me ajudar?",
+      "context": "Emergência geral na Itália: ligue 112"
+    }
+  ]
+}

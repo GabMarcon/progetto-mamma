@@ -1,0 +1,76 @@
+---
+title: "Restaurante, Trattoria e Osteria"
+order: 5
+cityContext: "Trattorie em Roma, Toscana, Veneza e Milão"
+situation: "Reservar mesa, entender o cardápio italiano, 'coperto', água, vinho e pedir a conta"
+summary: "Domine a estrutura do menu italiano (antipasto, primo, secondo, contorno), saiba o que é o 'coperto' e peça recomendações como uma local."
+estimatedMinutes: 12
+quizSlug: "restaurante_trattoria"
+---
+
+import ExampleCard from '@/components/study/ExampleCard';
+import DialogueBox from '@/components/study/DialogueBox';
+import GoldenTip from '@/components/study/GoldenTip';
+
+Jantar numa *trattoria* italiana é um momento sagrado — sem pressa! Entender como o cardápio é dividido evita surpresas e ajuda você a pedir exatamente na medida da sua fome.
+
+## Como Funciona o Cardápio Italiano
+
+Você **não** precisa pedir todas as etapas! É super comum pedir apenas *um antipasto + um primo*, ou *um primo + um dolce*:
+
+| Etapa do Menu | O que inclui |
+| :--- | :--- |
+| **Antipasti** | Entradas (bruschette, tábua de queijos e frios, burrata) |
+| **Primi Piatti** | Massas (*pasta*), risotos, nhoque (*gnocchi*) e sopas |
+| **Secondi Piatti** | Carnes, peixes ou aves — **atenção: vêm sem acompanhamento!** |
+| **Contorni** | Acompanhamentos pedidos à parte (salada, batatas assadas, legumes grelhados) |
+| **Dolci** | Sobremesas (*tiramisù, panna cotta, cannoli*) |
+
+## Água, Vinho e o Famoso `Coperto`
+
+- **Água:** Sempre perguntam **“Acqua naturale o frizzante?”** (*sem gás* ou *com gás*). Não é comum pedir água da torneira em restaurantes na Itália; pede-se uma garrafa (*una bottiglia d'acqua naturale*).
+- **Vinho da casa:** Você pode pedir *“un calice di vino rosso”* (uma taça) ou *“mezzo litro di vino della casa”* (meia jarra, ótimo custo-benefício!).
+- **`Il coperto`:** Taxa fixa por pessoa (geralmente €1,50 a €3,50, escrita no rodapé do cardápio) que cobre a mesa posta e a cestinha de pães. Na Itália a gorjeta (*mancia*) não é obrigatória!
+
+<DialogueBox
+  client:load
+  title="Jantando em uma Trattoria"
+  location="Trastevere, Roma"
+  lines={[
+    {
+      speaker: "Cameriere",
+      role: "local",
+      it: "Buonasera! Avete prenotato?",
+      pt: "Boa noite! Vocês têm reserva?",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Buonasera! Non abbiamo prenotato. C'è un tavolo libero per due, per favore?",
+      pt: "Boa noite! Não reservamos. Há uma mesa livre para dois, por favor?",
+    },
+    {
+      speaker: "Cameriere",
+      role: "local",
+      it: "Certamente, prego, accomodatevi qui. Intanto porto dell'acqua: naturale o frizzante?",
+      pt: "Certamente, por favor, acomodem-se aqui. Enquanto isso trago água: sem gás ou com gás?",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Una bottiglia d'acqua naturale fresca, grazie. E cosa ci consiglia come primo piatto tipico?",
+      pt: "Uma garrafa de água sem gás fresca, obrigada. E o que nos recomenda como primeiro prato típico?",
+    },
+  ]}
+/>
+
+<ExampleCard
+  client:load
+  it="Era tutto squisito! Ci può portare il conto, per favore? Paghiamo con carta."
+  pt="Estava tudo delicioso! Pode nos trazer a conta, por favor? Pagamos com cartão."
+  note="Na Itália, o garçom jamais traz a conta sem você pedir — isso seria considerado falta de educação (como expulsar o cliente!)."
+/>
+
+<GoldenTip title="Dica de Ouro: Em Roma, 'Peperoni' NÃO é Salame!">
+  Cuidado ao pedir pizza! Em italiano, **peperoni** significa **pimentões**! Se quiser pizza com salaminho levemente picante, peça **pizza alla diavola** (ou *con salame piccante*).
+</GoldenTip>

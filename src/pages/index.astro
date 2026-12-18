@@ -1,0 +1,387 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import AudioButton from '@/components/study/AudioButton';
+import { getFraseDoDia, getItalianGreeting } from '@/lib/frasi';
+import { getCollection } from 'astro:content';
+import {
+  Plane,
+  BookOpen,
+  GraduationCap,
+  Compass,
+  BookMarked,
+  ArrowRight,
+  Sparkles,
+  RotateCcw,
+  PlayCircle,
+  CheckCircle2,
+} from 'lucide-react';
+
+const greeting = getItalianGreeting();
+const frase = getFraseDoDia();
+
+const grammaticaLessons = (await getCollection('grammatica')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const viaggioLessons = (await getCollection('viaggio')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const quizzes = await getCollection('quizzes');
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+const userName = Astro.locals.profile?.display_name ?? 'Adriana';
+const pendingReviews = Astro.locals.pendingReviews ?? 0;
+
+let completedSlugs = new Set<string>();
+let nextActionCard: {
+  badgeLabel: string;
+  title: string;
+  href: string;
+  trackLabel: string;
+} | null = null;
+let totalAttempts = 0;
+let totalNotes = 0;
+let isFirstVisit = true;
+
+if (user && supabase) {
+  const [progressRes, attemptsRes, notesRes] = await Promise.all([
+    supabase
+      .from('lesson_progress')
+      .select('lesson_slug, track, completed, last_accessed_at')
+      .eq('user_id', user.id)
+      .order('last_accessed_at', { ascending: false }),
+    supabase
+      .from('quiz_attempts')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id),
+    supabase
+      .from('notebook_notes')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id),
+  ]);
+
+  const rows = progressRes.data ?? [];
+  totalAttempts = attemptsRes.count ?? 0;
+  totalNotes = notesRes.count ?? 0;
+  isFirstVisit = rows.length === 0 && totalAttempts === 0;
+
+  for (const row of rows) {
+    if (row.completed) completedSlugs.add(row.lesson_slug);
+  }
+
+  if (rows.length > 0) {
+    const recent = rows[0];
+    const pool = recent.track === 'viaggio' ? viaggioLessons : grammaticaLessons;
+    const baseHref = recent.track === 'viaggio' ? '/viaggio' : '/studiare';
+    const trackLabel =
+      recent.track === 'viaggio' ? "Trilha Pronta per l'Italia" : 'Trilha Gramática & Fluência';
+
+    const currentLesson = pool.find((l) => l.id === recent.lesson_slug);
+
+    if (currentLesson && !recent.completed) {
+      // Ainda estava lendo esta lição -> "Continuar de onde parou"
+      nextActionCard = {
+        badgeLabel: 'Continuar de onde parou',
+        title: currentLesson.data.title,
+        href: `${baseHref}/${currentLesson.id}`,
+        trackLabel,
+      };
+    } else {
+      // Já concluiu a última acessada -> sugere automaticamente a próxima pendente!
+      const nextPendingInTrack = pool.find((l) => !completedSlugs.has(l.id));
+      if (nextPendingInTrack) {
+        nextActionCard = {
+          badgeLabel: 'Próximo passo recomendado',
+          title: nextPendingInTrack.data.title,
+          href: `${baseHref}/${nextPendingInTrack.id}`,
+          trackLabel,
+        };
+      } else {
+        const otherPool = recent.track === 'viaggio' ? grammaticaLessons : viaggioLessons;
+        const otherBase = recent.track === 'viaggio' ? '/studiare' : '/viaggio';
+        const otherLabel =
+          recent.track === 'viaggio'
+            ? 'Trilha Gramática & Fluência'
+            : "Trilha Pronta per l'Italia";
+        const nextInOther = otherPool.find((l) => !completedSlugs.has(l.id));
+        if (nextInOther) {
+          nextActionCard = {
+            badgeLabel: 'Próximo passo recomendado',
+            title: nextInOther.data.title,
+            href: `${otherBase}/${nextInOther.id}`,
+            trackLabel: otherLabel,
+          };
+        }
+      }
+    }
+  }
+}
+
+const completedViaggio = viaggioLessons.filter((l) => completedSlugs.has(l.id)).length;
+const completedGrammatica = grammaticaLessons.filter((l) => completedSlugs.has(l.id)).length;
+const pctViaggio =
+  viaggioLessons.length > 0 ? Math.round((completedViaggio / viaggioLessons.length) * 100) : 0;
+const pctGrammatica =
+  grammaticaLessons.length > 0
+    ? Math.round((completedGrammatica / grammaticaLessons.length) * 100)
+    : 0;
+---
+
+<AppLayout title="Início" activeSection="inicio">
+  <!-- Saudação Principal -->
+  <section class="mb-7">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bosco-soft text-bosco text-xs font-bold uppercase tracking-wider mb-3">
+      <Sparkles className="w-3.5 h-3.5" />
+      <span>{greeting.pt} • Preparação para a Itália</span>
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 tracking-tight">
+      {greeting.it}, {userName}!
+    </h1>
+    <p class="text-stone-600 text-base sm:text-lg mt-2 max-w-2xl">
+      Tudo o que você estuda aqui fica salvo automaticamente entre o seu notebook e o seu celular.
+    </p>
+  </section>
+
+  <!-- Guia Acolhedor de Primeira Visita (aparece quando o progresso ainda está em 0%) -->
+  {
+    isFirstVisit && (
+      <section class="mb-8 rounded-3xl bg-bosco text-white p-6 sm:p-8 shadow-sm">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-200">
+          Boas-vindas • Como aproveitar seu site
+        </span>
+        <h2 class="font-serif text-2xl font-bold mt-1">
+          Três passos simples para começar hoje:
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 text-sm">
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <p class="font-bold text-emerald-200 mb-1">1. Siga a Trilha da Viagem</p>
+            <p class="text-emerald-50 leading-relaxed">
+              Comece por <strong>Pronta per l'Italia</strong> para treinar situações reais de aeroporto, trem, café e restaurante.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <p class="font-bold text-emerald-200 mb-1">2. Ouça cada frase</p>
+            <p class="text-emerald-50 leading-relaxed">
+              Toque nos botões <strong>Ouvir</strong> e <strong>Lento 🐢</strong> em todas as lições para acostumar seu ouvido ao italiano.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-4 border border-white/15">
+            <p class="font-bold text-emerald-200 mb-1">3. Sem medo de errar</p>
+            <p class="text-emerald-50 leading-relaxed">
+              Seus erros vão sozinhos para o <strong>Caderno de Revisão</strong>, e você pode anotar palavras do Duolingo no <strong>Meu Caderninho</strong>!
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <a
+            href="/viaggio/01-cortesia-e-lei"
+            class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-bosco font-bold text-sm sm:text-base hover:bg-crema shadow-xs transition-all"
+          >
+            <PlayCircle className="w-5 h-5" />
+            <span>Começar pela Etapa 1: Cortesia na Itália</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Continuar / Próximo Passo Sugerido + Alerta de Revisão -->
+  {
+    (nextActionCard || pendingReviews > 0) && (
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        {nextActionCard && (
+          <a
+            href={nextActionCard.href}
+            class="group rounded-2xl bg-bosco text-white p-5 shadow-sm hover:bg-bosco-hover transition-all flex items-center justify-between gap-4"
+          >
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-200">
+                <PlayCircle className="w-4 h-4" />
+                {nextActionCard.badgeLabel}
+              </span>
+              <h2 class="font-serif text-lg font-bold leading-snug">{nextActionCard.title}</h2>
+              <p class="text-xs text-emerald-100">{nextActionCard.trackLabel}</p>
+            </div>
+            <ArrowRight className="w-5 h-5 shrink-0 group-hover:translate-x-1 transition-transform" />
+          </a>
+        )}
+
+        {pendingReviews > 0 && (
+          <a
+            href="/praticare/revisao"
+            class="group rounded-2xl bg-terracotta-soft border border-red-200 p-5 shadow-xs hover:border-terracotta transition-all flex items-center justify-between gap-4"
+          >
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta">
+                <RotateCcw className="w-4 h-4" />
+                Caderno de Revisão
+              </span>
+              <h2 class="font-serif text-lg font-bold text-stone-900 leading-snug">
+                {pendingReviews}{' '}
+                {pendingReviews === 1
+                  ? 'questão aguarda revisão'
+                  : 'questões aguardam revisão'}
+              </h2>
+              <p class="text-xs text-stone-600">
+                Acerte 2 vezes seguidas para dominar cada ponto!
+              </p>
+            </div>
+            <ArrowRight className="w-5 h-5 text-terracotta shrink-0 group-hover:translate-x-1 transition-transform" />
+          </a>
+        )}
+      </section>
+    )
+  }
+
+  <!-- Frase do Dia (com Áudio) -->
+  <section class="mb-9 rounded-2xl bg-white border border-stone-200/90 p-5 sm:p-6 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-oro">
+          Frase del Giorno
+        </span>
+        <p class="font-serif text-xl sm:text-2xl font-semibold text-bosco leading-snug">
+          “{frase.it}”
+        </p>
+        <p class="text-stone-700 font-medium text-sm sm:text-base">{frase.pt}</p>
+        <p class="text-xs text-stone-500 pt-0.5">{frase.note}</p>
+      </div>
+      <div class="shrink-0">
+        <AudioButton client:load text={frase.it} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trilhas Principais com Barra de Progresso Real -->
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+    <a
+      href="/viaggio"
+      class="group rounded-2xl bg-white border border-stone-200 p-6 shadow-xs hover:border-bosco hover:shadow-md transition-all flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-bosco-soft text-bosco flex items-center justify-center group-hover:bg-bosco group-hover:text-white transition-colors">
+            <Plane className="w-5 h-5" />
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-bosco bg-bosco-soft px-2.5 py-1 rounded-full">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            {completedViaggio}/{viaggioLessons.length}
+          </span>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider text-bosco">Trilha Prática</span>
+        <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Pronta per l'Italia</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          Diálogos reais, áudios e etiqueta cultural para aeroporto, trens, restaurantes, cafés e passeios.
+        </p>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-stone-100 space-y-2.5">
+        <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+          <div class="h-full bg-bosco rounded-full transition-all" style={`width: ${pctViaggio}%`} />
+        </div>
+        <div class="flex items-center justify-between text-sm font-bold text-bosco">
+          <span>{pctViaggio}% concluído</span>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </div>
+    </a>
+
+    <a
+      href="/studiare"
+      class="group rounded-2xl bg-white border border-stone-200 p-6 shadow-xs hover:border-bosco hover:shadow-md transition-all flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center group-hover:bg-amber-700 group-hover:text-white transition-colors">
+            <BookOpen className="w-5 h-5" />
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-full">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            {completedGrammatica}/{grammaticaLessons.length}
+          </span>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800">
+          Da Base à Fluência Natural
+        </span>
+        <h2 class="font-serif text-xl font-bold text-stone-900 mt-1">Gramática & Fluência</h2>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+          Tempos verbais, preposições, pronomes, partículas naturais, falsos cognatos e expressões idiomáticas.
+        </p>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-stone-100 space-y-2.5">
+        <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+          <div
+            class="h-full bg-amber-600 rounded-full transition-all"
+            style={`width: ${pctGrammatica}%`}
+          />
+        </div>
+        <div class="flex items-center justify-between text-sm font-bold text-bosco">
+          <span>{pctGrammatica}% concluído</span>
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Ferramentas do Dia a Dia (Quizzes, Meu Caderninho, Guia & Cola da Itália) -->
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <a
+      href="/caderno"
+      class="flex items-center justify-between rounded-xl bg-white border border-stone-200 p-4 hover:border-bosco transition-colors"
+    >
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-800 flex items-center justify-center shrink-0">
+          <BookMarked className="w-5 h-5" />
+        </div>
+        <div>
+          <h3 class="font-bold text-stone-900 text-sm">Meu Caderninho</h3>
+          <p class="text-xs text-stone-500">
+            {totalNotes > 0
+              ? `${totalNotes} ${totalNotes === 1 ? 'anotação salva' : 'anotações salvas'}`
+              : 'Anote palavras do Duolingo'}
+          </p>
+        </div>
+      </div>
+      <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+    </a>
+
+    <a
+      href="/praticare"
+      class="flex items-center justify-between rounded-xl bg-white border border-stone-200 p-4 hover:border-bosco transition-colors"
+    >
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-terracotta-soft text-terracotta flex items-center justify-center shrink-0">
+          <GraduationCap className="w-5 h-5" />
+        </div>
+        <div>
+          <h3 class="font-bold text-stone-900 text-sm">Quizzes & Desafios</h3>
+          <p class="text-xs text-stone-500">
+            {quizzes.length} práticas ({totalAttempts} feita{totalAttempts === 1 ? '' : 's'})
+          </p>
+        </div>
+      </div>
+      <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+    </a>
+
+    <a
+      href="/guia?tab=cola"
+      class="flex items-center justify-between rounded-xl bg-white border border-stone-200 p-4 hover:border-bosco transition-colors"
+    >
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-bosco-soft text-bosco flex items-center justify-center shrink-0">
+          <Compass className="w-5 h-5" />
+        </div>
+        <div>
+          <h3 class="font-bold text-stone-900 text-sm">Cola da Itália & Guia</h3>
+          <p class="text-xs text-stone-500">Tamanhos, tomadas, dicas e áudio</p>
+        </div>
+      </div>
+      <ArrowRight className="w-4 h-4 text-stone-400 shrink-0" />
+    </a>
+  </section>
+</AppLayout>

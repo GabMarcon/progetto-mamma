@@ -1,0 +1,163 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import { getCollection } from 'astro:content';
+import { GraduationCap, ArrowRight, Trophy, RotateCcw, Plane, BookOpen } from 'lucide-react';
+
+const quizQueryParam = Astro.url.searchParams.get('quiz');
+if (quizQueryParam) {
+  return Astro.redirect(`/praticare/${quizQueryParam}`);
+}
+
+const allQuizzes = await getCollection('quizzes');
+const viaggioQuizzes = allQuizzes
+  .filter((q) => q.data.track === 'viaggio')
+  .sort((a, b) => a.data.order - b.data.order);
+const grammaticaQuizzes = allQuizzes
+  .filter((q) => q.data.track === 'grammatica')
+  .sort((a, b) => a.data.order - b.data.order);
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+const pendingReviews = Astro.locals.pendingReviews ?? 0;
+
+const bestScores = new Map<string, { score: number; total: number }>();
+
+if (user && supabase) {
+  const { data } = await supabase
+    .from('quiz_attempts')
+    .select('quiz_slug, score, total_questions')
+    .eq('user_id', user.id);
+
+  for (const row of data ?? []) {
+    const prev = bestScores.get(row.quiz_slug);
+    if (!prev || row.score / row.total_questions > prev.score / prev.total) {
+      bestScores.set(row.quiz_slug, { score: row.score, total: row.total_questions });
+    }
+  }
+}
+---
+
+<AppLayout title="Praticar" activeSection="praticare">
+  <header class="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-terracotta">
+        Exercícios Interativos
+      </span>
+      <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">Praticar & Desafios</h1>
+      <p class="text-stone-600 mt-2">
+        Simulações de viagem, treino de ouvido, montagem de frases e desafios gramaticais com áudio.
+      </p>
+    </div>
+
+    <a
+      href="/praticare/revisao"
+      class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-stone-200 hover:border-bosco text-sm font-bold text-bosco shadow-xs shrink-0 transition-colors"
+    >
+      <RotateCcw className="w-4 h-4" />
+      <span>Caderno de Revisão</span>
+      {
+        pendingReviews > 0 && (
+          <span class="bg-terracotta text-white text-xs px-2 py-0.5 rounded-full">
+            {pendingReviews}
+          </span>
+        )
+      }
+    </a>
+  </header>
+
+  <!-- Seção 1: Práticas de Viagem -->
+  <section class="mb-10">
+    <div class="flex items-center gap-2 mb-4">
+      <Plane className="w-5 h-5 text-bosco" />
+      <h2 class="font-serif text-xl font-bold text-stone-900">Situações na Itália</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        viaggioQuizzes.map((quiz) => {
+          const best = bestScores.get(quiz.id);
+          return (
+            <a
+              href={`/praticare/${quiz.id}`}
+              class="group rounded-2xl bg-white border border-stone-200 p-5 shadow-xs hover:border-bosco hover:shadow-sm transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-bosco-soft text-bosco">
+                    Etapa {quiz.data.order}
+                  </span>
+                  {best && (
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                      <Trophy className="w-3.5 h-3.5" />
+                      Melhor: {best.score}/{best.total}
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 group-hover:text-bosco transition-colors mt-2.5">
+                  {quiz.data.title}
+                </h3>
+                <p class="text-sm text-stone-600 mt-1">{quiz.data.description}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-bosco">
+                <span class="inline-flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4" />
+                  {quiz.data.questions.length} exercícios
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- Seção 2: Desafios de Gramática & Fluência -->
+  <section>
+    <div class="flex items-center gap-2 mb-4">
+      <BookOpen className="w-5 h-5 text-amber-800" />
+      <h2 class="font-serif text-xl font-bold text-stone-900">Desafios de Gramática & Fluência</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {
+        grammaticaQuizzes.map((quiz) => {
+          const best = bestScores.get(quiz.id);
+          return (
+            <a
+              href={`/praticare/${quiz.id}`}
+              class="group rounded-2xl bg-white border border-stone-200 p-5 shadow-xs hover:border-bosco hover:shadow-sm transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800">
+                    Módulo {quiz.data.order}
+                  </span>
+                  {best && (
+                    <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                      <Trophy className="w-3.5 h-3.5" />
+                      Melhor: {best.score}/{best.total}
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 group-hover:text-bosco transition-colors mt-2.5">
+                  {quiz.data.title}
+                </h3>
+                <p class="text-sm text-stone-600 mt-1">{quiz.data.description}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-bosco">
+                <span class="inline-flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4" />
+                  {quiz.data.questions.length} questões
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+</AppLayout>

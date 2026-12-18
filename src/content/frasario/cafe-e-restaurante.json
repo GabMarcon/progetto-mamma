@@ -1,0 +1,50 @@
+{
+  "title": "Café, Gelateria & Restaurante",
+  "order": 3,
+  "icon": "utensils",
+  "description": "Reservas, pedidos no balcão ou mesa, água, recomendações e conta.",
+  "phrases": [
+    {
+      "id": "food-1",
+      "it": "Buongiorno! Un cappuccino e un cornetto al banco, per favore.",
+      "pt": "Bom dia! Um cappuccino e um croissant no balcão, por favor.",
+      "context": "Café da manhã tradicional italiano"
+    },
+    {
+      "id": "food-2",
+      "it": "Una coppetta piccola con pistacchio e nocciola, grazie!",
+      "pt": "Um potinho pequeno com pistache e avelã, obrigada!",
+      "context": "Na gelateria artesanal"
+    },
+    {
+      "id": "food-3",
+      "it": "C'è un tavolo libero per due persone?",
+      "pt": "Há uma mesa livre para duas pessoas?",
+      "context": "Chegando ao restaurante sem reserva"
+    },
+    {
+      "id": "food-4",
+      "it": "Una bottiglia d'acqua naturale fresca, per favore.",
+      "pt": "Uma garrafa de água sem gás fresca, por favor.",
+      "context": "Para água com gás, troque 'naturale' por 'frizzante'"
+    },
+    {
+      "id": "food-5",
+      "it": "Che piatto tipico della casa ci consiglia?",
+      "pt": "Qual prato típico da casa nos recomenda?",
+      "context": "Pedindo sugestão ao garçom"
+    },
+    {
+      "id": "food-6",
+      "it": "Era tutto squisito! Ci può portare il conto, per favore?",
+      "pt": "Estava tudo delicioso! Pode nos trazer a conta, por favor?",
+      "context": "Lembre-se: na Itália a conta só vem quando você pede"
+    },
+    {
+      "id": "food-7",
+      "it": "Possiamo pagare con carta di credito?",
+      "pt": "Podemos pagar com cartão de crédito?",
+      "context": "Na hora de fechar a conta"
+    }
+  ]
+}

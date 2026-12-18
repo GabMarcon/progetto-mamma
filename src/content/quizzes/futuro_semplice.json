@@ -1,0 +1,149 @@
+{
+  "title": "Futuro Semplice & Futuro Composto",
+  "track": "grammatica",
+  "order": 4,
+  "description": "Previsões, futuro de suposição sobre o presente e ações futuras encadeadas.",
+  "relatedLessonSlug": "04-futuro-semplice",
+  "questions": [
+    {
+      "id": "futuro_semplice-1",
+      "type": "multiple_choice",
+      "prompt": "Finché non ______ le prove, non ______ nulla.",
+      "italianAudio": "Finché non vedrò le prove, non affermerò nulla.",
+      "options": [
+        "vedo, affermo",
+        "avrò visto, affermo",
+        "vedrò, affermerei",
+        "vedrò, affermerò"
+      ],
+      "answer": "vedrò, affermerò",
+      "explanation": "Ambas as ações estão no futuro. O futuro irregular de 'vedere' para 'io' é <b>vedrò</b>, e o de 'affermare' (um verbo mais formal) é <b>affermerò</b>."
+    },
+    {
+      "id": "futuro_semplice-2",
+      "type": "multiple_choice",
+      "prompt": "Chissà quanto ______ quel quadro. Sicuramente non ce lo ______.",
+      "italianAudio": "Chissà quanto costerà quel quadro. Sicuramente non ce lo potremo permettere.",
+      "options": [
+        "costa, possiamo",
+        "sarebbe costato, potremmo",
+        "costerà, potremo permettere",
+        "costerà, potremmo permettere"
+      ],
+      "answer": "costerà, potremo permettere",
+      "explanation": "A primeira parte é o futuro de suposição (<b>costerà</b>). A segunda é uma consequência futura de 'potersi permettere' para 'noi' (<b>potremo permettere</b>)."
+    },
+    {
+      "id": "futuro_semplice-3",
+      "type": "multiple_choice",
+      "prompt": "Appena ______ possibile, ______ un viaggio.",
+      "italianAudio": "Appena sarà possibile, intraprenderemo un viaggio.",
+      "options": [
+        "sarà, intraprenderemo",
+        "è, faremo",
+        "sarà, faremmo",
+        "fosse, faremo"
+      ],
+      "answer": "sarà, intraprenderemo",
+      "explanation": "Usa-se o futuro para a condição futura (<b>sarà</b>). 'Intraprendere' (empreender/iniciar) é um sinônimo mais sofisticado para 'fare'. O futuro para 'noi' é <b>intraprenderemo</b>."
+    },
+    {
+      "id": "futuro_semplice-4",
+      "type": "multiple_choice",
+      "prompt": "Se non ti sbrighi, ______ di nuovo e ______ la coincidenza.",
+      "italianAudio": "Se non ti sbrighi, farai tardi di nuovo e perderai la coincidenza.",
+      "options": [
+        "fai tardi, perdi",
+        "faresti tardi, perderesti",
+        "farai tardi, perderai",
+        "farai tardi, perderei"
+      ],
+      "answer": "farai tardi, perderai",
+      "explanation": "Ambas são consequências futuras de uma ação presente. A conjugação para 'tu' no futuro é <b>farai</b> e <b>perderai</b>."
+    },
+    {
+      "id": "futuro_semplice-5",
+      "type": "multiple_choice",
+      "prompt": "Col tempo, ______ che ______ ragione io.",
+      "italianAudio": "Col tempo, capirai che avevo ragione io.",
+      "options": [
+        "capisci, ho",
+        "capirai, avrò",
+        "capiresti, avessi",
+        "capirai, avevo"
+      ],
+      "answer": "capirai, avevo",
+      "explanation": "A ação de entender ocorrerá no futuro (<b>capirai</b>), mas se refere a um fato do passado ('que eu tinha razão'), que se expressa com o Imperfetto (<b>avevo</b>)."
+    },
+    {
+      "id": "futuro_semplice-6",
+      "type": "multiple_choice",
+      "prompt": "Da grande, mio figlio ______ l'architetto, ne sono sicura.",
+      "italianAudio": "Da grande, mio figlio farà l'architetto, ne sono sicura.",
+      "options": [
+        "sarà",
+        "farà",
+        "diventerà",
+        "vorrà fare"
+      ],
+      "answer": "farà",
+      "explanation": "Para profissões, a construção mais comum e idiomática em italiano é com o verbo 'fare': 'fare l'architetto', 'fare il medico', etc. O futuro é <b>farà</b>."
+    },
+    {
+      "id": "futuro_semplice-7",
+      "type": "multiple_choice",
+      "prompt": "Non ti preoccupare, quando ______ il momento, ______ cosa dire.",
+      "italianAudio": "Non ti preoccupare, quando verrà il momento, saprai cosa dire.",
+      "options": [
+        "verrà, saprai",
+        "viene, sai",
+        "verrà, sapresti",
+        "venisse, saprai"
+      ],
+      "answer": "verrà, saprai",
+      "explanation": "Ambas ações no futuro. 'Venire' e 'sapere' são irregulares. As formas para 'tu' e 'lui' são <b>verrà</b> e <b>saprai</b>."
+    },
+    {
+      "id": "futuro_semplice-8",
+      "type": "multiple_choice",
+      "prompt": "Promettimi che ______ qualunque cosa accada.",
+      "italianAudio": "Promettimi che rimarrai qualunque cosa accada.",
+      "options": [
+        "rimani",
+        "rimarrai",
+        "rimarresti",
+        "rimanga"
+      ],
+      "answer": "rimarrai",
+      "explanation": "O verbo 'rimanere' tem um futuro irregular. A forma para 'tu' é <b>rimarrai</b>."
+    },
+    {
+      "id": "futuro_semplice-9",
+      "type": "multiple_choice",
+      "prompt": "Non so come, ma prima o poi ne ______ fuori.",
+      "italianAudio": "Non so come, ma prima o poi ne verremo fuori.",
+      "options": [
+        "verremo",
+        "veniamo",
+        "saremo venuti",
+        "verremmo"
+      ],
+      "answer": "verremo",
+      "explanation": "A expressão 'venirne fuori' significa 'sair de uma situação difícil'. O futuro irregular de 'venire' para 'noi' é <b>verremo</b>."
+    },
+    {
+      "id": "futuro_semplice-10",
+      "type": "multiple_choice",
+      "prompt": "A giudicare dal traffico, ______ un'altra volta in ritardo.",
+      "italianAudio": "A giudicare dal traffico, arriveremo un'altra volta in ritardo.",
+      "options": [
+        "arriviamo",
+        "saremo arrivati",
+        "arriveremo",
+        "arriveremmo"
+      ],
+      "answer": "arriveremo",
+      "explanation": "Este é um futuro que expressa uma dedução lógica, quase uma certeza. A forma para 'noi' é <b>arriveremo</b>."
+    }
+  ]
+}

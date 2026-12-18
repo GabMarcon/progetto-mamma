@@ -1,0 +1,44 @@
+{
+  "title": "Aeroporto, Trens & Transporte",
+  "order": 2,
+  "icon": "train",
+  "description": "Plataformas, validação de bilhetes, conexões, táxi e vaporetto.",
+  "phrases": [
+    {
+      "id": "transp-1",
+      "it": "Da quale binario parte il treno per Firenze?",
+      "pt": "De qual plataforma parte o trem para Florença?",
+      "context": "Nas estações ferroviárias (Termini, S.M.N., Centrale)"
+    },
+    {
+      "id": "transp-2",
+      "it": "Devo convalidare questo biglietto prima di salire?",
+      "pt": "Preciso validar este bilhete antes de embarcar?",
+      "context": "Ao usar trens regionais ou ônibus"
+    },
+    {
+      "id": "transp-3",
+      "it": "Mi scusi, questo è il posto dodici vicino al finestrino?",
+      "pt": "Com licença, este é o assento doze perto da janela?",
+      "context": "Conferindo seu assento no vagão (carrozza)"
+    },
+    {
+      "id": "transp-4",
+      "it": "Dobbiamo andare a questo indirizzo. Quanto costa la corsa?",
+      "pt": "Precisamos ir a este endereço. Quanto custa a corrida?",
+      "context": "Ao entrar num táxi oficial"
+    },
+    {
+      "id": "transp-5",
+      "it": "Quale vaporetto va a Piazza San Marco?",
+      "pt": "Qual vaporetto vai para a Piazza San Marco?",
+      "context": "Nos píeres de Veneza"
+    },
+    {
+      "id": "transp-6",
+      "it": "Dove posso comprare i biglietti dell'autobus?",
+      "pt": "Onde posso comprar as passagens de ônibus?",
+      "context": "Geralmente vendidas nas Tabaccherie (placa T)"
+    }
+  ]
+}

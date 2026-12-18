@@ -1,0 +1,52 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import PocketGuide, { type GuideCategory } from '@/components/guia/PocketGuide';
+import { getCollection } from 'astro:content';
+
+const tabParam = Astro.url.searchParams.get('tab') === 'cola' ? 'cola' : 'frases';
+
+const rawCategories = (await getCollection('frasario')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const categories: GuideCategory[] = rawCategories.map((cat) => ({
+  slug: cat.id,
+  title: cat.data.title,
+  description: cat.data.description,
+  phrases: cat.data.phrases,
+}));
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+let initialSavedIds: string[] = [];
+
+if (user && supabase) {
+  const { data } = await supabase
+    .from('saved_phrases')
+    .select('phrase_id')
+    .eq('user_id', user.id);
+
+  initialSavedIds = (data ?? []).map((row) => row.phrase_id);
+}
+---
+
+<AppLayout title="Guia de Bolso & Cola da Itália" activeSection="guia">
+  <header class="mb-7">
+    <span class="text-xs font-bold uppercase tracking-widest text-bosco">
+      Companheiro de Viagem
+    </span>
+    <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">
+      Guia de Bolso & Cola da Itália
+    </h1>
+    <p class="text-stone-600 mt-2">
+      Consulte frases prontas com áudio ou abra a <strong>Cola Prática da Itália</strong> (conversor de tamanhos de roupa/sapato, horários, tomadas, placas e dicas anti-multa).
+    </p>
+  </header>
+
+  <PocketGuide
+    client:load
+    categories={categories}
+    initialSavedIds={initialSavedIds}
+    initialTab={tabParam}
+  />
+</AppLayout>

@@ -1,0 +1,149 @@
+{
+  "title": "L'Imperfetto vs. Passato Prossimo",
+  "track": "grammatica",
+  "order": 6,
+  "description": "Cenário contínuo vs. acontecimentos pontuais na narração em italiano.",
+  "relatedLessonSlug": "06-imperfetto-vs-passato-prossimo",
+  "questions": [
+    {
+      "id": "imperfetto-1",
+      "type": "multiple_choice",
+      "prompt": "Ogni volta che ______ a trovarla, lei mi ______ una fetta di torta.",
+      "italianAudio": "Ogni volta che andavo a trovarla, lei mi offriva una fetta di torta.",
+      "options": [
+        "andavo, offriva",
+        "sono andato, ha offerto",
+        "andavo, ha offerto",
+        "andai, offrì"
+      ],
+      "answer": "andavo, offriva",
+      "explanation": "Ambas as ações eram habituais e repetidas no passado. Portanto, ambas exigem o Imperfetto: <b>andavo, offriva</b>."
+    },
+    {
+      "id": "imperfetto-2",
+      "type": "multiple_choice",
+      "prompt": "Non ______ cosa fare, perché nessuno mi ______ istruzioni precise.",
+      "italianAudio": "Non sapevo cosa fare, perché nessuno mi aveva dato istruzioni precise.",
+      "options": [
+        "sapevo, dava",
+        "ho saputo, ha dato",
+        "sapevo, aveva dato",
+        "sapevo, ha dato"
+      ],
+      "answer": "sapevo, aveva dato",
+      "explanation": "O não saber era um estado contínuo (<b>sapevo</b>). A falta de instruções era um estado resultante de uma ação anterior (ou falta dela), pedindo o Trapassato Prossimo (<b>aveva dato</b>)."
+    },
+    {
+      "id": "imperfetto-3",
+      "type": "multiple_choice",
+      "prompt": "Mentre ______ il progetto, ______ che i calcoli ______ sbagliati.",
+      "italianAudio": "Mentre rivedevo il progetto, mi sono accorto che i calcoli erano sbagliati.",
+      "options": [
+        "rivedevo, mi accorgevo, erano",
+        "ho rivisto, mi sono accorto, sono stati",
+        "rivedevo, mi accorgevo, furono",
+        "rivedevo, mi sono accorto, erano"
+      ],
+      "answer": "rivedevo, mi sono accorto, erano",
+      "explanation": "A revisão era contínua (<b>rivedevo</b>). A percepção do erro foi um ato pontual (<b>mi sono accorto</b>). O estado dos cálculos era uma descrição (<b>erano</b>)."
+    },
+    {
+      "id": "imperfetto-4",
+      "type": "multiple_choice",
+      "prompt": "______ un freddo pungente e la neve ______ fitta.",
+      "italianAudio": "Faceva un freddo pungente e la neve scendeva fitta.",
+      "options": [
+        "Ha fatto, è scesa",
+        "Faceva, è scesa",
+        "Fece, scese",
+        "Faceva, scendeva"
+      ],
+      "answer": "Faceva, scendeva",
+      "explanation": "Ambas as frases descrevem o cenário e as condições meteorológicas contínuas no passado. Ambas usam o Imperfetto."
+    },
+    {
+      "id": "imperfetto-5",
+      "type": "multiple_choice",
+      "prompt": "______ l'intenzione di chiamarti, ma poi ______ un imprevisto.",
+      "italianAudio": "Avevo l'intenzione di chiamarti, ma poi c'è stato un imprevisto.",
+      "options": [
+        "Ho avuto, c'era",
+        "Avevo, c'era",
+        "Ebbi, fu",
+        "Avevo, c'è stato"
+      ],
+      "answer": "Avevo, c'è stato",
+      "explanation": "A intenção era um estado mental contínuo (<b>Avevo</b>). O imprevisto foi um evento pontual que ocorreu (<b>c'è stato</b>)."
+    },
+    {
+      "id": "imperfetto-6",
+      "type": "multiple_choice",
+      "prompt": "Il film non mi ______ per niente; infatti, a metà, ______.",
+      "italianAudio": "Il film non mi piaceva per niente; infatti, a metà, me ne sono andato.",
+      "options": [
+        "è piaciuto, me ne andavo",
+        "piaceva, me ne sono andato",
+        "piaceva, andavo via",
+        "mi piaceva, sono andato"
+      ],
+      "answer": "piaceva, me ne sono andato",
+      "explanation": "A descrição do sentimento sobre o filme é contínua (<b>piaceva</b>). A ação de ir embora foi um ato único e conclusivo (<b>me ne sono andato</b>)."
+    },
+    {
+      "id": "imperfetto-7",
+      "type": "multiple_choice",
+      "prompt": "Da giovani, ______ spesso in montagna e ______ per ore.",
+      "italianAudio": "Da giovani, andavamo spesso in montagna e camminavamo per ore.",
+      "options": [
+        "andavamo, camminavamo",
+        "siamo andati, abbiamo camminato",
+        "andavamo, abbiamo camminato",
+        "andammo, camminammo"
+      ],
+      "answer": "andavamo, camminavamo",
+      "explanation": "'Da giovani' indica um período de tempo habitual no passado. Ambas as ações eram repetidas e, portanto, usam o Imperfetto."
+    },
+    {
+      "id": "imperfetto-8",
+      "type": "multiple_choice",
+      "prompt": "Appena ______ gli occhi, ______ che ______ tardissimo.",
+      "italianAudio": "Appena ho aperto gli occhi, ho capito che era tardissimo.",
+      "options": [
+        "aprivo, capivo, era",
+        "ho aperto, capivo, fu",
+        "ho aperto, ho capito, era",
+        "aprii, compresi, era"
+      ],
+      "answer": "ho aperto, ho capito, era",
+      "explanation": "As ações de abrir os olhos e entender são pontuais e sequenciais (<b>ho aperto, ho capito</b>). O estado da hora ('era tardi') é uma descrição (<b>era</b>)."
+    },
+    {
+      "id": "imperfetto-9",
+      "type": "multiple_choice",
+      "prompt": "______ che lui ______ la persona giusta, ma poi ______ un'altra persona.",
+      "italianAudio": "si pensava che lui fosse la persona giusta, ma poi si è rivelato un'altra persona.",
+      "options": [
+        "pensava, era, si è rivelato",
+        "pensava, fosse, si rivelava",
+        "si pensava, fosse, si è rivelato",
+        "si pensava, era, si è rivelato"
+      ],
+      "answer": "si pensava, fosse, si è rivelato",
+      "explanation": "Desafio B1/B2! A crença geral usa o Imperfetto impessoal (<b>si pensava</b>). A hipótese ou dúvida rege o Congiuntivo Imperfetto (<b>fosse</b>). A revelação final foi pontual (<b>si è rivelato</b>)."
+    },
+    {
+      "id": "imperfetto-10",
+      "type": "multiple_choice",
+      "prompt": "______ un'atmosfera tesa: nessuno ______ e tutti ______ il respiro.",
+      "italianAudio": "C'era un'atmosfera tesa: nessuno parlava e tutti tratteneva il respiro.",
+      "options": [
+        "C'è stata, parlava, tratteneva",
+        "C'era, ha parlato, ha trattenuto",
+        "Ci fu, parlò, trattenne",
+        "C'era, parlava, tratteneva"
+      ],
+      "answer": "C'era, parlava, tratteneva",
+      "explanation": "Toda a frase é uma pura descrição de um cenário contínuo no passado. Todas as ações descrevem o estado da situação e usam o Imperfetto."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "title": "Falsos Cognatos e Palavras Traiçoeiras",
+  "track": "grammatica",
+  "order": 7,
+  "description": "Palavras parecidas com o português que mudam completamente de sentido na Itália.",
+  "relatedLessonSlug": "07-falsi-amici",
+  "questions": [
+    {
+      "id": "falsi_amici-1",
+      "type": "multiple_choice",
+      "prompt": "Quel dolce era ______, complimenti allo chef!",
+      "italianAudio": "Quel dolce era squisito, complimenti allo chef!",
+      "options": [
+        "strano",
+        "squisito",
+        "bizzarro",
+        "particolare"
+      ],
+      "answer": "squisito",
+      "explanation": "Para 'delicioso', a palavra correta é <b>squisito</b>. 'Strano' ou 'bizzarro' seriam ofensas!"
+    },
+    {
+      "id": "falsi_amici-2",
+      "type": "multiple_choice",
+      "prompt": "Devo ______ le scale per arrivare al mio appartamento.",
+      "italianAudio": "Devo salire le scale per arrivare al mio appartamento.",
+      "options": [
+        "salire",
+        "partire",
+        "uscire",
+        "saltare"
+      ],
+      "answer": "salire",
+      "explanation": "<b>Salire</b> significa 'subir'. 'Sair' em italiano é 'uscire'."
+    },
+    {
+      "id": "falsi_amici-3",
+      "type": "multiple_choice",
+      "prompt": "Al mattino mi piace il pane con ______ e marmellata.",
+      "italianAudio": "Al mattino mi piace il pane con burro e marmellata.",
+      "options": [
+        "burro",
+        "asino",
+        "olio",
+        "grasso"
+      ],
+      "answer": "burro",
+      "explanation": "<b>Burro</b> em italiano significa 'manteiga'. O animal 'burro' é 'asino'."
+    },
+    {
+      "id": "falsi_amici-4",
+      "type": "multiple_choice",
+      "prompt": "Ho una riunione importante, spero di arrivare in ______.",
+      "italianAudio": "Ho una riunione importante, spero di arrivare in orario.",
+      "options": [
+        "anticipo",
+        "orario",
+        "tempo",
+        "fretta"
+      ],
+      "answer": "orario",
+      "explanation": "'Chegar na hora' se diz 'arrivare in <b>orario</b>'. 'In tempo' significa 'a tempo', 'antes que seja tarde demais'."
+    },
+    {
+      "id": "falsi_amici-5",
+      "type": "multiple_choice",
+      "prompt": "Dopo la partita, mi fa male la ______ destra.",
+      "italianAudio": "Dopo la partita, mi fa male la gamba destra.",
+      "options": [
+        "gamba",
+        "schiena",
+        "spalla",
+        "gambero"
+      ],
+      "answer": "gamba",
+      "explanation": "<b>Gamba</b> em italiano significa 'perna'. 'Gambero' é camarão."
+    },
+    {
+      "id": "falsi_amici-6",
+      "type": "multiple_choice",
+      "prompt": "Non prendere quella strada, è una ______ senza uscita.",
+      "italianAudio": "Non prendere quella strada, è una strada senza uscita.",
+      "options": [
+        "via",
+        "strada",
+        "trappola",
+        "scorciatoia"
+      ],
+      "answer": "strada",
+      "explanation": "<b>Strada</b> é a palavra genérica para 'rua' ou 'estrada'. 'Via' geralmente se refere a ruas dentro de uma cidade."
+    },
+    {
+      "id": "falsi_amici-7",
+      "type": "multiple_choice",
+      "prompt": "Ho comprato una ______ di vino rosso per la cena.",
+      "italianAudio": "Ho comprato una bottiglia di vino rosso per la cena.",
+      "options": [
+        "bottiglia",
+        "caraffa",
+        "damigiana",
+        "brocca"
+      ],
+      "answer": "bottiglia",
+      "explanation": "'Garrafa' de vinho é <b>bottiglia</b>."
+    },
+    {
+      "id": "falsi_amici-8",
+      "type": "multiple_choice",
+      "prompt": "Mi passi l'______ per condire l'insalata?",
+      "italianAudio": "Mi passi l'olio per condire l'insalata?",
+      "options": [
+        "olio",
+        "aceto",
+        "sale",
+        "pepe"
+      ],
+      "answer": "olio",
+      "explanation": "<b>Olio</b> em italiano se refere principalmente ao azeite de oliva ('olio d'oliva')."
+    },
+    {
+      "id": "falsi_amici-9",
+      "type": "multiple_choice",
+      "prompt": "Non capisco la tua ______, potresti essere più chiaro?",
+      "italianAudio": "Non capisco la tua domanda, potresti essere più chiaro?",
+      "options": [
+        "domanda",
+        "questione",
+        "richiesta",
+        "interrogazione"
+      ],
+      "answer": "domanda",
+      "explanation": "A 'pergunta' que se faz oralmente é uma <b>domanda</b>. 'Questione' é um assunto, um problema."
+    },
+    {
+      "id": "falsi_amici-10",
+      "type": "multiple_choice",
+      "prompt": "Vado ______ in palestra, circa tre volte a settimana.",
+      "italianAudio": "Vado spesso in palestra, circa tre volte a settimana.",
+      "options": [
+        "spesso",
+        "sempre",
+        "raramente",
+        "a volte"
+      ],
+      "answer": "spesso",
+      "explanation": "<b>Spesso</b> significa 'frequentemente'. 'Espesso' em italiano seria 'spesso' também, mas para texturas (ex: un muro spesso)."
+    }
+  ]
+}

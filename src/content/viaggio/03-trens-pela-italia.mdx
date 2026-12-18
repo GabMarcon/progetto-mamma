@@ -1,0 +1,72 @@
+---
+title: "Viajando de Trem: Alta Velocidade e Estações"
+order: 3
+cityContext: "Roma Termini • Firenze S.M.N. • Venezia S. Lucia • Milano Centrale"
+situation: "Comprar e validar bilhetes, encontrar o 'binario', vagão e assento"
+summary: "Domine o vocabulário das estações italianas, entenda os anúncios sonoros e nunca erre a estação certa de cada cidade."
+estimatedMinutes: 11
+quizSlug: "trens_pela_italia"
+---
+
+import ExampleCard from '@/components/study/ExampleCard';
+import DialogueBox from '@/components/study/DialogueBox';
+import GoldenTip from '@/components/study/GoldenTip';
+
+Viajar de trem de alta velocidade (**Frecciarossa** da Trenitalia ou **Italo**) entre Roma, Florença, Veneza e Milão é uma das melhores experiências da Itália: você sai do coração de uma cidade e desembarca no coração da outra!
+
+## Vocabulário Indispensável da Estação
+
+| Termo Italiano | Significado na Prática |
+| :--- | :--- |
+| **Il binario** | A plataforma / trilho (*Binario 7*) — aparece no painel ~15 min antes |
+| **La carrozza** | O número do vagão (*Carrozza 5*) |
+| **Il posto (finestrino / corridoio)** | O assento (janela / corredor) |
+| **In orario / In ritardo** | No horário / Atrasado (*10 minuti di ritardo*) |
+| **Convalidare il biglietto** | Validar o bilhete de papel na maquininha antes de embarcar |
+| **Coincidenza** | Conexão entre dois trens |
+
+<ExampleCard
+  client:load
+  it="Attenzione: il treno Frecciarossa per Firenze Santa Maria Novella è in partenza dal binario otto."
+  pt="Atenção: o trem Frecciarossa para Florença Santa Maria Novella está partindo da plataforma oito."
+  note="Ouça várias vezes esta frase — é exatamente o anúncio dos alto-falantes nas estações!"
+/>
+
+<DialogueBox
+  client:load
+  title="Confirmando Plataforma e Assento"
+  location="Stazione di Firenze Santa Maria Novella"
+  lines={[
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Mi scusi, il treno delle undici per Venezia parte dal binario nove?",
+      pt: "Com licença, o trem das onze para Veneza parte da plataforma nove?",
+    },
+    {
+      speaker: "Funcionário da Trenitalia",
+      role: "local",
+      it: "Sì, signora, binario nove! La carrozza quattro si trova verso la metà del treno.",
+      pt: "Sim, senhora, plataforma nove! O vagão quatro fica mais para o meio do trem.",
+    },
+    {
+      speaker: "Adriana",
+      role: "adriana",
+      it: "Perfetto, grazie mille!",
+      pt: "Perfeito, muito obrigada!",
+    },
+  ]}
+/>
+
+## As Estações Principais do Roteiro Clássico
+
+Preste atenção ao nome exato da estação central ao comprar os bilhetes:
+- **Roma:** *Roma Termini* (ou *Roma Tiburtina*)
+- **Florença:** *Firenze Santa Maria Novella (S.M.N.)*
+- **Veneza (Ilha!):** *Venezia Santa Lucia* *(não desça em Venezia Mestre, que fica no continente antes da ponte!)*
+- **Milão:** *Milano Centrale*
+
+<GoldenTip title="Dica de Ouro: Validar ou Não Validar?">
+  - **Trens de Alta Velocidade (Frecciarossa / Italo):** Já têm dia, hora e assento marcados — **não** precisam ser validados na máquina (basta mostrar o QR Code ao fiscal a bordo).
+  - **Trens Regionais em bilhete de papel sem hora marcada:** **DEVEM** ser validados (*convalidati*) nas maquininhas verdes/cinzas antes de subir no trem para evitar multa!
+</GoldenTip>

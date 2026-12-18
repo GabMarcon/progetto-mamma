@@ -1,0 +1,134 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import LessonCompleteButton from '@/components/study/LessonCompleteButton';
+import { formatLevelLabel } from '@/lib/levels';
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft, ArrowRight, GraduationCap, Clock } from 'lucide-react';
+
+const { slug } = Astro.params;
+const allLessons = (await getCollection('grammatica')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const currentIdx = allLessons.findIndex((l) => l.id === slug);
+const lesson = currentIdx >= 0 ? allLessons[currentIdx] : undefined;
+
+if (!lesson) {
+  return Astro.redirect('/studiare');
+}
+
+const prevLesson = currentIdx > 0 ? allLessons[currentIdx - 1] : undefined;
+const nextLesson = currentIdx + 1 < allLessons.length ? allLessons[currentIdx + 1] : undefined;
+
+const { Content } = await render(lesson);
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+let initialCompleted = false;
+
+if (user && supabase) {
+  const { data } = await supabase
+    .from('lesson_progress')
+    .select('completed')
+    .eq('user_id', user.id)
+    .eq('lesson_slug', lesson.id)
+    .maybeSingle();
+
+  initialCompleted = data?.completed ?? false;
+}
+---
+
+<AppLayout title={lesson.data.title} activeSection="studiare">
+  <a
+    href="/studiare"
+    class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-bosco mb-6 transition-colors"
+  >
+    <ArrowLeft className="w-4 h-4" />
+    <span>Voltar para Gramática & Fluência</span>
+  </a>
+
+  <article class="rounded-2xl bg-white border border-stone-200/90 p-6 sm:p-10 shadow-xs">
+    <header class="border-b border-stone-200 pb-6 mb-8">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-bosco-soft text-bosco">
+          Módulo {lesson.data.order} de {allLessons.length}
+        </span>
+        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700">
+          {formatLevelLabel(lesson.data.level)}
+        </span>
+        <span class="inline-flex items-center gap-1 text-xs text-stone-500 font-medium ml-auto">
+          <Clock className="w-3.5 h-3.5" />
+          {lesson.data.estimatedMinutes} min de leitura
+        </span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+        {lesson.data.title}
+      </h1>
+      <p class="text-stone-600 mt-2 text-base">{lesson.data.summary}</p>
+    </header>
+
+    <div class="prose-study">
+      <Content />
+    </div>
+
+    <footer class="mt-10 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <LessonCompleteButton
+        client:load
+        track="grammatica"
+        lessonSlug={lesson.id}
+        initialCompleted={initialCompleted}
+      />
+
+      <a
+        href={`/praticare/${lesson.data.quizSlug}`}
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-bosco text-white font-bold text-sm hover:bg-bosco-hover transition-colors"
+      >
+        <GraduationCap className="w-4 h-4" />
+        <span>Praticar este Módulo (Exercícios)</span>
+      </a>
+    </footer>
+  </article>
+
+  <!-- Navegação contínua entre módulos -->
+  <nav class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3" aria-label="Navegação entre módulos">
+    {
+      prevLesson ? (
+        <a
+          href={`/studiare/${prevLesson.id}`}
+          class="group rounded-2xl bg-white border border-stone-200 p-4 hover:border-bosco transition-all flex items-center gap-3"
+        >
+          <ArrowLeft className="w-4 h-4 text-stone-400 group-hover:text-bosco shrink-0" />
+          <div class="min-w-0">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">
+              Módulo Anterior
+            </span>
+            <span class="font-serif text-sm font-bold text-stone-800 group-hover:text-bosco truncate block">
+              {prevLesson.data.order}. {prevLesson.data.title}
+            </span>
+          </div>
+        </a>
+      ) : (
+        <div class="hidden sm:block" />
+      )
+    }
+
+    {
+      nextLesson && (
+        <a
+          href={`/studiare/${nextLesson.id}`}
+          class="group rounded-2xl bg-white border border-stone-200 p-4 hover:border-bosco transition-all flex items-center justify-between gap-3 text-right sm:col-start-2"
+        >
+          <div class="min-w-0 flex-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-bosco block">
+              Próximo Módulo
+            </span>
+            <span class="font-serif text-sm font-bold text-stone-900 group-hover:text-bosco truncate block">
+              {nextLesson.data.order}. {nextLesson.data.title}
+            </span>
+          </div>
+          <ArrowRight className="w-4 h-4 text-bosco group-hover:translate-x-0.5 transition-transform shrink-0" />
+        </a>
+      )
+    }
+  </nav>
+</AppLayout>

@@ -1,0 +1,329 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import {
+  Home,
+  Plane,
+  BookOpen,
+  GraduationCap,
+  RotateCcw,
+  BookMarked,
+  Compass,
+  Flame,
+  LogOut,
+} from 'lucide-react';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeSection?:
+    | 'inicio'
+    | 'viaggio'
+    | 'studiare'
+    | 'praticare'
+    | 'revisao'
+    | 'caderno'
+    | 'guia';
+  userName?: string;
+  streakDays?: number;
+  pendingReviews?: number;
+}
+
+const {
+  title,
+  description,
+  activeSection = 'inicio',
+  userName = Astro.locals.profile?.display_name ?? 'Adriana',
+  streakDays = Astro.locals.profile?.current_streak ?? 0,
+  pendingReviews = Astro.locals.pendingReviews ?? 0,
+} = Astro.props;
+
+const navItems = [
+  { id: 'inicio', label: 'Início', mobileLabel: 'Início', href: '/', icon: Home },
+  {
+    id: 'viaggio',
+    label: "Pronta per l'Italia",
+    mobileLabel: 'Viagem',
+    href: '/viaggio',
+    icon: Plane,
+  },
+  {
+    id: 'studiare',
+    label: 'Gramática & Fluência',
+    mobileLabel: 'Estudar',
+    href: '/studiare',
+    icon: BookOpen,
+  },
+  {
+    id: 'praticare',
+    label: 'Praticar (Quizzes)',
+    mobileLabel: 'Praticar',
+    href: '/praticare',
+    icon: GraduationCap,
+  },
+  {
+    id: 'revisao',
+    label: 'Caderno de Revisão',
+    mobileLabel: 'Revisão',
+    href: '/praticare/revisao',
+    icon: RotateCcw,
+    badge: pendingReviews > 0 ? pendingReviews : undefined,
+  },
+  {
+    id: 'caderno',
+    label: 'Meu Caderninho',
+    mobileLabel: 'Caderno',
+    href: '/caderno',
+    icon: BookMarked,
+  },
+  {
+    id: 'guia',
+    label: 'Guia & Cola da Itália',
+    mobileLabel: 'Guia',
+    href: '/guia',
+    icon: Compass,
+  },
+] as const;
+
+const mobileNavItems = navItems.filter(
+  (item) => item.id !== 'revisao' && item.id !== 'caderno'
+);
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="min-h-dvh flex flex-col lg:flex-row">
+    <!-- BARRA LATERAL DESKTOP / NOTEBOOK -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-white border-r border-stone-200/90 z-30">
+      <div class="tricolore-bar h-1.5 w-full"></div>
+
+      <div class="p-6 border-b border-stone-100">
+        <a href="/" class="block group">
+          <span class="text-xs font-bold uppercase tracking-widest text-bosco">
+            Italiano per {userName}
+          </span>
+          <h1 class="font-serif text-2xl font-bold text-stone-900 group-hover:text-bosco transition-colors mt-0.5">
+            Progetto Mamma
+          </h1>
+          <p class="text-xs text-stone-500 mt-1">Il tuo spazio verso l'Italia</p>
+        </a>
+      </div>
+
+      <nav class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto" aria-label="Menu principal">
+        {
+          navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all',
+                  isActive
+                    ? 'bg-bosco text-white shadow-xs'
+                    : 'text-stone-700 hover:bg-crema-dark hover:text-bosco',
+                ]}
+              >
+                <span class="flex items-center gap-3">
+                  <Icon className="w-5 h-5 shrink-0" />
+                  <span>{item.label}</span>
+                </span>
+                {'badge' in item && item.badge && (
+                  <span
+                    class:list={[
+                      'text-xs font-bold px-2 py-0.5 rounded-full',
+                      isActive ? 'bg-white text-bosco' : 'bg-terracotta-soft text-terracotta',
+                    ]}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </a>
+            );
+          })
+        }
+      </nav>
+
+      <!-- Rodapé da Sidebar (Streak + Conta com Confirmação de Saída) -->
+      <div class="p-4 border-t border-stone-200/80 bg-crema/60 space-y-3">
+        <div class="flex items-center gap-3 bg-white px-3.5 py-2.5 rounded-xl border border-stone-200/80">
+          <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <Flame className="w-5 h-5" />
+          </div>
+          <div>
+            <p class="text-xs text-stone-500 font-medium">Ritmo de estudo</p>
+            <p class="text-sm font-bold text-stone-900">
+              {streakDays} {streakDays === 1 ? 'dia seguido' : 'dias seguidos'}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-full bg-bosco text-white font-serif font-bold text-sm flex items-center justify-center">
+              {userName.charAt(0).toUpperCase()}
+            </div>
+            <div class="leading-tight">
+              <p class="text-sm font-bold text-stone-800">{userName}</p>
+              <p class="text-[11px] text-stone-500">Conta conectada</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-open-logout
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-500 hover:text-terracotta hover:bg-terracotta-soft transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sair</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CABEÇALHO COMPACTO MOBILE -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
+      <div class="tricolore-bar h-1 w-full"></div>
+      <div class="px-3.5 h-14 flex items-center justify-between gap-2">
+        <a href="/" class="flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 rounded-lg bg-bosco text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
+            PM
+          </span>
+          <div class="leading-tight truncate">
+            <span class="font-serif font-bold text-sm text-stone-900 block truncate">
+              Progetto Mamma
+            </span>
+            <span class="text-[11px] text-bosco font-semibold block truncate">
+              Ciao, {userName}!
+            </span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a
+            href="/caderno"
+            class:list={[
+              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors',
+              activeSection === 'caderno'
+                ? 'bg-bosco text-white border-bosco'
+                : 'bg-crema text-stone-700 border-stone-200',
+            ]}
+          >
+            <BookMarked className="w-3.5 h-3.5" />
+            <span>Caderno</span>
+          </a>
+
+          <a
+            href="/praticare/revisao"
+            class:list={[
+              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors',
+              activeSection === 'revisao'
+                ? 'bg-bosco text-white border-bosco'
+                : 'bg-crema text-stone-700 border-stone-200',
+            ]}
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Revisão</span>
+            {pendingReviews > 0 && (
+              <span class="bg-terracotta text-white px-1.5 py-0.2 rounded-full text-[10px]">
+                {pendingReviews}
+              </span>
+            )}
+          </a>
+
+          <button
+            type="button"
+            data-open-logout
+            title="Opções de saída da conta"
+            aria-label="Sair da conta"
+            class="p-1.5 rounded-full text-stone-400 hover:text-terracotta hover:bg-terracotta-soft transition-colors cursor-pointer"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-1 lg:pl-72 pb-24 lg:pb-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 animate-fade-in">
+        <slot />
+      </div>
+    </main>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (ESTILO APP / PWA) -->
+    <nav
+      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1 py-1.5"
+      aria-label="Navegação inferior"
+    >
+      <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
+        {
+          mobileNavItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors',
+                  isActive
+                    ? 'text-bosco font-bold bg-bosco-soft/80'
+                    : 'text-stone-500 font-medium',
+                ]}
+              >
+                <Icon className="w-5 h-5 mb-0.5" />
+                <span class="text-[11px] leading-tight truncate">{item.mobileLabel}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA (EVITA CLIQUE ACIDENTAL) -->
+  <dialog
+    id="logout-dialog"
+    class="m-auto rounded-3xl border border-stone-200 bg-white p-6 sm:p-7 shadow-xl max-w-sm w-[calc(100%-2rem)] backdrop:bg-stone-900/40 backdrop:backdrop-blur-xs"
+  >
+    <h2 class="font-serif text-xl font-bold text-stone-900">Deseja sair da sua conta?</h2>
+    <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+      Se você estiver no seu próprio notebook ou celular, não precisa sair — sua conta permanece conectada com segurança para o próximo estudo.
+    </p>
+
+    <div class="mt-6 flex flex-col sm:flex-row-reverse gap-2.5">
+      <button
+        type="button"
+        id="cancel-logout"
+        class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-bosco text-white font-bold text-sm hover:bg-bosco-hover transition-colors cursor-pointer"
+      >
+        Continuar conectada
+      </button>
+
+      <form action="/api/auth/logout" method="POST" class="w-full sm:w-auto">
+        <button
+          type="submit"
+          class="w-full py-3 px-4 rounded-xl border border-stone-300 text-terracotta font-bold text-sm hover:bg-terracotta-soft hover:border-red-200 transition-colors cursor-pointer"
+        >
+          Sim, sair
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById('logout-dialog') as HTMLDialogElement | null;
+    const cancelBtn = document.getElementById('cancel-logout');
+    const triggers = document.querySelectorAll('[data-open-logout]');
+
+    if (dialog) {
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => dialog.showModal());
+      });
+
+      cancelBtn?.addEventListener('click', () => dialog.close());
+
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+  </script>
+</BaseLayout>

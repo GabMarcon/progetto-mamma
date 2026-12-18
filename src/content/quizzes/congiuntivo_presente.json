@@ -1,0 +1,149 @@
+{
+  "title": "O Desafio do Subjuntivo (Congiuntivo)",
+  "track": "grammatica",
+  "order": 8,
+  "description": "Opiniões, desejos, conjunções e concordância temporal no modo subjuntivo.",
+  "relatedLessonSlug": "08-congiuntivo-presente",
+  "questions": [
+    {
+      "id": "congiuntivo_presente-1",
+      "type": "multiple_choice",
+      "prompt": "Sebbene Marco ______ molto, non ______ mai stanco.",
+      "italianAudio": "Sebbene Marco lavori molto, non sembri mai stanco.",
+      "options": [
+        "lavori, sembra",
+        "lavora, sembri",
+        "lavori, sembri",
+        "lavora, sembra"
+      ],
+      "answer": "lavori, sembri",
+      "explanation": "A conjunção 'sebbene' (embora) exige o subjuntivo. A forma correta para 'Marco' (lui) é <b>lavori</b> e <b>sembri</b>."
+    },
+    {
+      "id": "congiuntivo_presente-2",
+      "type": "multiple_choice",
+      "prompt": "È l'unica persona che ______ come risolvere questo problema.",
+      "italianAudio": "È l'unica persona che sappia come risolvere questo problema.",
+      "options": [
+        "sa",
+        "saprebbe",
+        "abbia saputo",
+        "sappia"
+      ],
+      "answer": "sappia",
+      "explanation": "Expressões de unicidade como 'è l'unico che...' são seguidas pelo subjuntivo. A forma irregular de 'sapere' para 'lui/lei' é <b>sappia</b>."
+    },
+    {
+      "id": "congiuntivo_presente-3",
+      "type": "multiple_choice",
+      "prompt": "Voglio che voi ______ tutto il necessario prima di partire.",
+      "italianAudio": "Voglio che voi prendiate tutto il necessario prima di partire.",
+      "options": [
+        "prendete",
+        "prenderete",
+        "prendeste",
+        "prendiate"
+      ],
+      "answer": "prendiate",
+      "explanation": "O verbo 'volere che...' exige o subjuntivo. A forma para 'voi' de 'prendere' é <b>prendiate</b>."
+    },
+    {
+      "id": "congiuntivo_presente-4",
+      "type": "multiple_choice",
+      "prompt": "Qualunque cosa tu ______, io sarò dalla tua parte.",
+      "italianAudio": "Qualunque cosa tu decida, io sarò dalla tua parte.",
+      "options": [
+        "decidi",
+        "decida",
+        "deciderai",
+        "avessi deciso"
+      ],
+      "answer": "decida",
+      "explanation": "Pronomes indefinidos como 'qualunque cosa' (qualquer coisa que) são seguidos pelo subjuntivo. A forma para 'tu' é <b>decida</b>."
+    },
+    {
+      "id": "congiuntivo_presente-5",
+      "type": "multiple_choice",
+      "prompt": "Si teme che il treno ______ in ritardo.",
+      "italianAudio": "Si teme che il treno sia in ritardo.",
+      "options": [
+        "è",
+        "fosse",
+        "sarà",
+        "sia"
+      ],
+      "answer": "sia",
+      "explanation": "Verbos que expressam medo ou temor, como 'temere che...', pedem o subjuntivo. A forma de 'essere' é <b>sia</b>."
+    },
+    {
+      "id": "congiuntivo_presente-6",
+      "type": "multiple_choice",
+      "prompt": "A meno che non ______ tu, non so chi altro potrebbe aiutarmi.",
+      "italianAudio": "A meno che non venga tu, non so chi altro potrebbe aiutarmi.",
+      "options": [
+        "vieni",
+        "verrà",
+        "venisse",
+        "venga"
+      ],
+      "answer": "venga",
+      "explanation": "A conjunção 'a meno che non' (a menos que) é sempre seguida pelo subjuntivo. A forma de 'venire' é <b>venga</b>."
+    },
+    {
+      "id": "congiuntivo_presente-7",
+      "type": "multiple_choice",
+      "prompt": "Mi aspetto che tu ______ più responsabile.",
+      "italianAudio": "Mi aspetto che tu sia più responsabile.",
+      "options": [
+        "sia",
+        "sei",
+        "sarai",
+        "fossi"
+      ],
+      "answer": "sia",
+      "explanation": "Verbos de expectativa como 'aspettarsi che...' exigem o subjuntivo. A forma de 'essere' para 'tu' é <b>sia</b>."
+    },
+    {
+      "id": "congiuntivo_presente-8",
+      "type": "multiple_choice",
+      "prompt": "È strano che loro non ______ ancora risposto.",
+      "italianAudio": "È strano che loro non abbiano ancora risposto.",
+      "options": [
+        "hanno",
+        "avessero",
+        "avranno",
+        "abbiano"
+      ],
+      "answer": "abbiano",
+      "explanation": "Expressões impessoais que indicam um julgamento subjetivo ('è strano che...') pedem o subjuntivo. A forma de 'avere' para 'loro' é <b>abbiano</b>."
+    },
+    {
+      "id": "congiuntivo_presente-9",
+      "type": "multiple_choice",
+      "prompt": "Esco con voi, a patto che non si ______ troppo tardi.",
+      "italianAudio": "Esco con voi, a patto che non si faccia troppo tardi.",
+      "options": [
+        "fa",
+        "farà",
+        "facesse",
+        "faccia"
+      ],
+      "answer": "faccia",
+      "explanation": "A conjunção 'a patto che' (contanto que) exige o subjuntivo. A forma impessoal de 'fare' é <b>faccia</b>."
+    },
+    {
+      "id": "congiuntivo_presente-10",
+      "type": "multiple_choice",
+      "prompt": "Pensavo che il film ______ più interessante, ma mi sbagliavo.",
+      "italianAudio": "Pensavo che il film fosse più interessante, ma mi sbagliavo.",
+      "options": [
+        "era",
+        "sarebbe stato",
+        "sia",
+        "fosse"
+      ],
+      "answer": "fosse",
+      "explanation": "Desafio B2! Como a frase principal está no passado ('Pensavo'), o subjuntivo deve estar no Imperfeito: <b>fosse</b>."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Hotel, Passeios & Direções",
+  "order": 4,
+  "icon": "map",
+  "description": "Check-in, guarda-malas, banheiro, museus e caminhos a pé.",
+  "phrases": [
+    {
+      "id": "hotel-1",
+      "it": "Ho una prenotazione a nome di Adriana.",
+      "pt": "Tenho uma reserva em nome de Adriana.",
+      "context": "Recepção do hotel ou entrada de restaurante"
+    },
+    {
+      "id": "hotel-2",
+      "it": "Possiamo lasciare le valigie nel deposito bagagli?",
+      "pt": "Podemos deixar as malas no guarda-malas?",
+      "context": "Se chegar antes do check-in ou sair tarde após o check-out"
+    },
+    {
+      "id": "hotel-3",
+      "it": "Qual è la password del Wi-Fi e a che ora è la colazione?",
+      "pt": "Qual é a senha do Wi-Fi e a que horas é o café da manhã?",
+      "context": "Perguntas clássicas no check-in"
+    },
+    {
+      "id": "hotel-4",
+      "it": "Mi scusi, quanto tempo ci vuole per arrivare lì a piedi?",
+      "pt": "Com licença, quanto tempo leva para chegar lá a pé?",
+      "context": "Pedindo informações na rua"
+    },
+    {
+      "id": "hotel-5",
+      "it": "Mi scusi, dov'è la toilette, per favore?",
+      "pt": "Com licença, onde fica o banheiro, por favor?",
+      "context": "Em cafés, restaurantes, estações e museus"
+    },
+    {
+      "id": "hotel-6",
+      "it": "Avete l'audioguida in lingua portoghese?",
+      "pt": "Vocês têm o audioguia em língua portuguesa?",
+      "context": "Na bilheteria de museus e monumentos"
+    },
+    {
+      "id": "hotel-7",
+      "it": "Ci potrebbe fare una foto, per favore?",
+      "pt": "Poderia tirar uma foto nossa, por favor?",
+      "context": "Nos pontos turísticos!"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Aeroporto, Imigração e Chegada",
+  "track": "viaggio",
+  "order": 2,
+  "description": "Simule o controle de passaporte, retirada de malas e embarque no trem ou táxi oficial até o centro.",
+  "relatedLessonSlug": "02-aeroporto-e-chegada",
+  "questions": [
+    {
+      "id": "viaggio-aero-1",
+      "type": "dialogue",
+      "context": "No controle de passaportes do Aeroporto de Roma Fiumicino.",
+      "speakerName": "Agente de Imigração",
+      "speakerLineIt": "Buongiorno. Qual è il motivo del Suo viaggio e quanto tempo rimane in Italia?",
+      "speakerLinePt": "Bom dia. Qual é o motivo da sua viagem e quanto tempo permanece na Itália?",
+      "options": [
+        "Sono qui per turismo, in vacanza. Rimango due settimane.",
+        "Cerco il nastro numero quattro per la valigia.",
+        "Vorrei un biglietto di sola andata per Venezia.",
+        "Nulla da dichiarare, grazie."
+      ],
+      "answer": "Sono qui per turismo, in vacanza. Rimango due settimane.",
+      "explanation": "Responde exatamente às duas perguntas com clareza: <b>Sono qui per turismo, in vacanza</b> (motivo) e <b>Rimango due settimane</b> (duração)."
+    },
+    {
+      "id": "viaggio-aero-2",
+      "type": "multiple_choice",
+      "prompt": "Após passar pela imigração, qual placa você deve seguir para buscar sua mala despachada?",
+      "italianAudio": "Seguiamo il cartello Ritiro Bagagli, nastro numero cinque.",
+      "options": [
+        "Ritiro Bagagli",
+        "Partenze Internazionali",
+        "Imbarco Immediato",
+        "Uscita di Emergenza"
+      ],
+      "answer": "Ritiro Bagagli",
+      "explanation": "<b>Ritiro Bagagli</b> indica a área de retirada de bagagens, onde o painel informa o número da esteira (<b>il nastro</b>)."
+    },
+    {
+      "id": "viaggio-aero-3",
+      "type": "listening",
+      "prompt": "Ouça a pergunta do motorista de táxi oficial na fila externa do aeroporto:",
+      "audioTextIt": "Buongiorno, signora! A quale albergo dobbiamo andare in centro?",
+      "transcriptPt": "Bom dia, senhora! Para qual hotel precisamos ir no centro?",
+      "options": [
+        "Ele está perguntando para qual hotel no centro vocês vão.",
+        "Ele está dizendo que não aceita cartão de crédito.",
+        "Ele está informando que o trem Leonardo Express atrasou.",
+        "Ele está pedindo para pesar a sua bagagem de mão."
+      ],
+      "answer": "Ele está perguntando para qual hotel no centro vocês vão.",
+      "explanation": "<b>Albergo</b> é a palavra italiana tradicional para 'hotel' (junto com <i>hotel</i>). <i>A quale albergo dobbiamo andare?</i> = 'Para qual hotel devemos ir?'."
+    },
+    {
+      "id": "viaggio-aero-4",
+      "type": "word_order",
+      "promptPt": "Tenho a reserva do hotel e a passagem de volta.",
+      "words": ["Ho", "la", "prenotazione", "dell'albergo", "e", "il", "biglietto", "di", "ritorno."],
+      "answerIt": "Ho la prenotazione dell'albergo e il biglietto di ritorno.",
+      "explanation": "Vocabulário-chave de viagem: <b>prenotazione</b> (reserva) e <b>biglietto di ritorno</b> (passagem de volta)."
+    },
+    {
+      "id": "viaggio-aero-5",
+      "type": "dialogue",
+      "context": "Você está na estação de trem dentro do Aeroporto de Fiumicino querendo ir para a estação central de Roma.",
+      "speakerName": "Atendente da Bilheteria",
+      "speakerLineIt": "Buongiorno! Quanti biglietti per il Leonardo Express verso Roma Termini?",
+      "speakerLinePt": "Bom dia! Quantos bilhetes para o Leonardo Express rumo a Roma Termini?",
+      "options": [
+        "Due biglietti, per favore. Posso pagare con carta?",
+        "Vorrei una camera matrimoniale per tre notti.",
+        "Il mio bagaglio non è arrivato sul nastro.",
+        "Giri a destra al semaforo."
+      ],
+      "answer": "Due biglietti, per favore. Posso pagare con carta?",
+      "explanation": "Resposta direta e educada informando a quantidade (<b>Due biglietti, per favore</b>) e confirmando o pagamento com cartão."
+    },
+    {
+      "id": "viaggio-aero-6",
+      "type": "multiple_choice",
+      "prompt": "Na saída da alfândega (Dogana), você não traz mercadorias comerciais nem valores acima do limite. Por qual corredor deve passar?",
+      "italianAudio": "Passiamo dall'uscita verde: nulla da dichiarare.",
+      "options": [
+        "Nulla da dichiarare",
+        "Merci da dichiarare",
+        "Controllo Sicurezza",
+        "Solo Personale Autorizzato"
+      ],
+      "answer": "Nulla da dichiarare",
+      "explanation": "<b>Nulla da dichiarare</b> significa 'Nada a declarar' (corredor verde de saída livre)."
+    }
+  ]
+}

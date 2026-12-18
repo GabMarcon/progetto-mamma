@@ -1,0 +1,149 @@
+{
+  "title": "Passato Prossimo (Desafio)",
+  "track": "grammatica",
+  "order": 2,
+  "description": "Escolha entre Essere e Avere, modais e concordância do particípio com pronomes.",
+  "relatedLessonSlug": "02-passato-prossimo",
+  "questions": [
+    {
+      "id": "passato_prossimo-1",
+      "type": "multiple_choice",
+      "prompt": "Appena ______ la notizia, ti ho chiamato.",
+      "italianAudio": "Appena ho saputo la notizia, ti ho chiamato.",
+      "options": [
+        "sapevo",
+        "ho conosciuto",
+        "ho saputo",
+        "conoscevo"
+      ],
+      "answer": "ho saputo",
+      "explanation": "No passado, 'sapere' no Passato Prossimo (<b>ho saputo</b>) significa 'descobrir/ficar sabendo', uma ação pontual. 'Sapevo' (Imperfetto) significaria 'eu já sabia'."
+    },
+    {
+      "id": "passato_prossimo-2",
+      "type": "multiple_choice",
+      "prompt": "Le tue amiche non ______ perché ______ male tutto il giorno.",
+      "italianAudio": "Le tue amiche non sono uscite perché sono state male tutto il giorno.",
+      "options": [
+        "hanno uscito, hanno stato",
+        "sono uscite, hanno state",
+        "uscivano, stavano",
+        "sono uscite, sono state"
+      ],
+      "answer": "sono uscite, sono state",
+      "explanation": "Ambos os verbos ('uscire' e 'stare') usam o auxiliar 'essere'. O particípio deve concordar com o sujeito feminino plural: <b>sono uscite, sono state</b>."
+    },
+    {
+      "id": "passato_prossimo-3",
+      "type": "multiple_choice",
+      "prompt": "Non ti ______ la giacca? Faceva freddo.",
+      "italianAudio": "Non ti ti sei messo la giacca? Faceva freddo.",
+      "options": [
+        "sei messo",
+        "ti sei messo",
+        "hai messo",
+        "ti hai messo"
+      ],
+      "answer": "ti sei messo",
+      "explanation": "'Mettersi' (colocar em si mesmo) é reflexivo e usa 'essere'. O pronome vem antes do auxiliar: <b>ti sei messo</b>."
+    },
+    {
+      "id": "passato_prossimo-4",
+      "type": "multiple_choice",
+      "prompt": "Quante pagine ______ oggi?",
+      "italianAudio": "Quante pagine hai letto oggi?",
+      "options": [
+        "hai letto",
+        "hai leggeto",
+        "sei letto",
+        "leggevi"
+      ],
+      "answer": "hai letto",
+      "explanation": "'Leggere' usa 'avere' e tem um particípio passado irregular: <b>letto</b>."
+    },
+    {
+      "id": "passato_prossimo-5",
+      "type": "multiple_choice",
+      "prompt": "La settimana scorsa ______ un sacco di lavoro.",
+      "italianAudio": "La settimana scorsa abbiamo avuto un sacco di lavoro.",
+      "options": [
+        "avevamo",
+        "eravamo",
+        "abbiamo avuto",
+        "siamo stati"
+      ],
+      "answer": "abbiamo avuto",
+      "explanation": "Para indicar um evento concluído ('tivemos muito trabalho'), usa-se o Passato Prossimo do verbo 'avere': <b>abbiamo avuto</b>."
+    },
+    {
+      "id": "passato_prossimo-6",
+      "type": "multiple_choice",
+      "prompt": "Appena arrivati, ______ le valigie in camera.",
+      "italianAudio": "Appena arrivati, abbiamo messo le valigie in camera.",
+      "options": [
+        "abbiamo messo",
+        "siamo messi",
+        "mettevamo",
+        "abbiamo ponuto"
+      ],
+      "answer": "abbiamo messo",
+      "explanation": "'Mettere' usa 'avere'. Seu particípio passado irregular é <b>messo</b>."
+    },
+    {
+      "id": "passato_prossimo-7",
+      "type": "multiple_choice",
+      "prompt": "Perché non ______ prima?",
+      "italianAudio": "Perché non l'hai detto prima?",
+      "options": [
+        "lo hai detto",
+        "hai detto questo",
+        "l'hai detto",
+        "l'hai dillo"
+      ],
+      "answer": "l'hai detto",
+      "explanation": "Quando o pronome de objeto direto ('lo') vem antes do auxiliar 'avere', ele se contrai para <b>l'</b> e o particípio concorda com ele (detto)."
+    },
+    {
+      "id": "passato_prossimo-8",
+      "type": "multiple_choice",
+      "prompt": "Il film che ______ ieri sera era bellissimo.",
+      "italianAudio": "Il film che abbiamo visto ieri sera era bellissimo.",
+      "options": [
+        "siamo visti",
+        "vedevamo",
+        "abbiamo visto",
+        "abbiamo veduto"
+      ],
+      "answer": "abbiamo visto",
+      "explanation": "'Vedere' usa 'avere' e seu particípio irregular mais comum é <b>visto</b>."
+    },
+    {
+      "id": "passato_prossimo-9",
+      "type": "multiple_choice",
+      "prompt": "Da quando ______ a Roma, la mia vita è cambiata.",
+      "italianAudio": "Da quando mi sono trasferito a Roma, la mia vita è cambiata.",
+      "options": [
+        "mi ho trasferito",
+        "trasferivo",
+        "ho trasferito",
+        "mi sono trasferito"
+      ],
+      "answer": "mi sono trasferito",
+      "explanation": "O verbo 'trasferirsi' (mudar-se) é reflexivo e, portanto, usa o auxiliar 'essere': <b>mi sono trasferito</b>."
+    },
+    {
+      "id": "passato_prossimo-10",
+      "type": "multiple_choice",
+      "prompt": "Non ______ tempo di finire il progetto.",
+      "italianAudio": "Non c'è stato tempo di finire il progetto.",
+      "options": [
+        "c'era",
+        "ha stato",
+        "è stato",
+        "c'è stato"
+      ],
+      "answer": "c'è stato",
+      "explanation": "A expressão 'esserci' no passado se torna <b>c'è stato</b> para indicar que 'não houve tempo', uma ocorrência pontual."
+    }
+  ]
+}

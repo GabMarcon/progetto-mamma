@@ -1,0 +1,76 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import ExerciseEngine from '@/components/exercises/ExerciseEngine';
+import { getEntry, getCollection } from 'astro:content';
+import { ArrowLeft } from 'lucide-react';
+
+const { slug } = Astro.params;
+const quiz = slug ? await getEntry('quizzes', slug) : undefined;
+
+if (!quiz) {
+  return Astro.redirect('/praticare');
+}
+
+const lessonHref = quiz.data.relatedLessonSlug
+  ? quiz.data.track === 'viaggio'
+    ? `/viaggio/${quiz.data.relatedLessonSlug}`
+    : `/studiare/${quiz.data.relatedLessonSlug}`
+  : undefined;
+
+// Descobre automaticamente o próximo módulo/etapa para guiar a Adriana sem interrupções
+let nextStepHref: string | undefined;
+let nextStepLabel: string | undefined;
+
+if (quiz.data.track === 'viaggio') {
+  const viaggioLessons = (await getCollection('viaggio')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  const currentIdx = viaggioLessons.findIndex((l) => l.id === quiz.data.relatedLessonSlug);
+  const nextLesson = currentIdx >= 0 ? viaggioLessons[currentIdx + 1] : undefined;
+
+  if (nextLesson) {
+    nextStepHref = `/viaggio/${nextLesson.id}`;
+    nextStepLabel = `Avançar para Etapa ${nextLesson.data.order}: ${nextLesson.data.title}`;
+  } else {
+    nextStepHref = '/studiare/01-presente-indicativo';
+    nextStepLabel = 'Seguir para a Trilha de Gramática & Fluência';
+  }
+} else {
+  const grammaticaLessons = (await getCollection('grammatica')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  const currentIdx = grammaticaLessons.findIndex((l) => l.id === quiz.data.relatedLessonSlug);
+  const nextLesson = currentIdx >= 0 ? grammaticaLessons[currentIdx + 1] : undefined;
+
+  if (nextLesson) {
+    nextStepHref = `/studiare/${nextLesson.id}`;
+    nextStepLabel = `Avançar para Módulo ${nextLesson.data.order}: ${nextLesson.data.title}`;
+  } else {
+    nextStepHref = '/guia?tab=cola';
+    nextStepLabel = 'Explorar a Cola Prática da Itália';
+  }
+}
+---
+
+<AppLayout title={quiz.data.title} activeSection="praticare">
+  <a
+    href="/praticare"
+    class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-bosco mb-6 transition-colors"
+  >
+    <ArrowLeft className="w-4 h-4" />
+    <span>Voltar para Praticar</span>
+  </a>
+
+  <ExerciseEngine
+    client:load
+    mode="quiz"
+    quizSlug={quiz.id}
+    title={quiz.data.title}
+    backHref="/praticare"
+    backLabel="Ver Todos os Quizzes"
+    lessonHref={lessonHref}
+    nextStepHref={nextStepHref}
+    nextStepLabel={nextStepLabel}
+    questions={quiz.data.questions}
+  />
+</AppLayout>

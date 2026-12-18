@@ -1,0 +1,149 @@
+{
+  "title": "Presente Indicativo (Desafio)",
+  "track": "grammatica",
+  "order": 1,
+  "description": "Verbos irregulares essenciais, reflexivos, expressões do cotidiano e Sapere vs. Conoscere.",
+  "relatedLessonSlug": "01-presente-indicativo",
+  "questions": [
+    {
+      "id": "presente_indicativo-1",
+      "type": "multiple_choice",
+      "prompt": "Non ______ mai cosa ______, è troppo indecisa.",
+      "italianAudio": "Non sa mai cosa sceglie, è troppo indecisa.",
+      "options": [
+        "conosce, scegli",
+        "sa, scegliere",
+        "sa, sceglie",
+        "conosce, sceglie"
+      ],
+      "answer": "sa, sceglie",
+      "explanation": "Usa-se 'sapere' (<b>sa</b>) para uma informação e o verbo 'scegliere' (escolher) conjugado na terceira pessoa (<b>sceglie</b>)."
+    },
+    {
+      "id": "presente_indicativo-2",
+      "type": "multiple_choice",
+      "prompt": "Noi ______ le conclusioni dai fatti, non dalle opinioni.",
+      "italianAudio": "Noi traiamo le conclusioni dai fatti, non dalle opinioni.",
+      "options": [
+        "tradiamo",
+        "tratteniamo",
+        "traiamo",
+        "traduciamo"
+      ],
+      "answer": "traiamo",
+      "explanation": "O verbo 'trarre' (tirar, extrair) é irregular. A forma para 'noi' no presente é <b>traiamo</b>."
+    },
+    {
+      "id": "presente_indicativo-3",
+      "type": "multiple_choice",
+      "prompt": "Se voi non ______ le luci quando uscite, la bolletta ______.",
+      "italianAudio": "Se voi non spegnete le luci quando uscite, la bolletta sale.",
+      "options": [
+        "spegnete, sale",
+        "spegnate, sale",
+        "spengete, salite",
+        "spegnete, salta"
+      ],
+      "answer": "spegnete, sale",
+      "explanation": "A conjugação de 'spegnere' para 'voi' é <b>spegnete</b>. O verbo 'salire' (subir, aumentar) para 'la bolletta' (ela) é <b>sale</b>."
+    },
+    {
+      "id": "presente_indicativo-4",
+      "type": "multiple_choice",
+      "prompt": "A cosa ______ questo silenzio improvviso?",
+      "italianAudio": "A cosa si deve questo silenzio improvviso?",
+      "options": [
+        "deve",
+        "si deve",
+        "dovrebbe",
+        "si trattiene"
+      ],
+      "answer": "si deve",
+      "explanation": "A expressão 'dovuto a' indica causa. Na forma impessoal, usa-se o reflexivo: 'a cosa <b>si deve</b>?' (a que se deve?)."
+    },
+    {
+      "id": "presente_indicativo-5",
+      "type": "multiple_choice",
+      "prompt": "Loro ______ a rispettare le scadenze.",
+      "italianAudio": "Loro tengono a rispettare le scadenze.",
+      "options": [
+        "ottengono",
+        "mantengono",
+        "tengono",
+        "appartengono"
+      ],
+      "answer": "tengono",
+      "explanation": "A expressão 'tenere a qualcosa' significa 'dar importância a algo'. A conjugação para 'loro' de 'tenere' é <b>tengono</b>."
+    },
+    {
+      "id": "presente_indicativo-6",
+      "type": "multiple_choice",
+      "prompt": "Tu ______ il discorso e io ______ gli appunti.",
+      "italianAudio": "Tu fai il discorso e io prendo gli appunti.",
+      "options": [
+        "fai, tengo",
+        "fai, prendo",
+        "fai, scrivo",
+        "dici, prendo"
+      ],
+      "answer": "fai, prendo",
+      "explanation": "As expressões corretas são 'fare un discorso' (fazer um discurso) e 'prendere appunti' (fazer anotações). As conjugações são <b>fai</b> e <b>prendo</b>."
+    },
+    {
+      "id": "presente_indicativo-7",
+      "type": "multiple_choice",
+      "prompt": "Io non ______ più le sue bugie, me ne ______.",
+      "italianAudio": "Io non reggo più le sue bugie, me ne vado.",
+      "options": [
+        "sopporto, vado",
+        "reggo, vado",
+        "credo, vado",
+        "sostengo, parto"
+      ],
+      "answer": "reggo, vado",
+      "explanation": "A expressão 'non reggere più' significa 'não aguentar mais'. 'Andarsene' (ir embora) se conjuga como <b>me ne vado</b>."
+    },
+    {
+      "id": "presente_indicativo-8",
+      "type": "multiple_choice",
+      "prompt": "A quest'ora, di solito, il sole ______ già.",
+      "italianAudio": "A quest'ora, di solito, il sole sorge già.",
+      "options": [
+        "sale",
+        "spunta",
+        "sorge",
+        "appare"
+      ],
+      "answer": "sorge",
+      "explanation": "O verbo específico para o nascer do sol é 'sorgere'. A conjugação na terceira pessoa é <b>sorge</b>."
+    },
+    {
+      "id": "presente_indicativo-9",
+      "type": "multiple_choice",
+      "prompt": "Se non ti ______ bene, ______ a casa.",
+      "italianAudio": "Se non ti senti bene, rimani a casa.",
+      "options": [
+        "senti, resta",
+        "senti, stai",
+        "senti, rimani",
+        "ascolti, rimani"
+      ],
+      "answer": "senti, rimani",
+      "explanation": "'Sentirsi bene' é a expressão para se sentir bem. 'Rimanere a casa' é a expressão para ficar em casa. As formas para 'tu' são <b>senti</b> e <b>rimani</b>."
+    },
+    {
+      "id": "presente_indicativo-10",
+      "type": "multiple_choice",
+      "prompt": "Questo quadro ______ un grande valore affettivo per me.",
+      "italianAudio": "Questo quadro possiede un grande valore affettivo per me.",
+      "options": [
+        "detiene",
+        "possiede",
+        "contiene",
+        "ha"
+      ],
+      "answer": "possiede",
+      "explanation": "Embora 'ha' não seja incorreto, <b>possiede</b> (de 'possedere') é um verbo mais preciso e sofisticado para indicar posse de valor ou qualidades."
+    }
+  ]
+}

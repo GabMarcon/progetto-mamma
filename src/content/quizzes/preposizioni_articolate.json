@@ -1,0 +1,149 @@
+{
+  "title": "Preposizioni Articolate",
+  "track": "grammatica",
+  "order": 5,
+  "description": "Contrações com artigos, lugares, meios de transporte e expressões com \"da\" e \"in\".",
+  "relatedLessonSlug": "05-preposizioni-articolate",
+  "questions": [
+    {
+      "id": "preposizioni_articolate-1",
+      "type": "multiple_choice",
+      "prompt": "La discussione verte ______ argomenti trattati ______ riunione.",
+      "italianAudio": "La discussione verte sugli argomenti trattati nella riunione.",
+      "options": [
+        "su, in",
+        "sugli, nella",
+        "degli, alla",
+        "agli, della"
+      ],
+      "answer": "sugli, nella",
+      "explanation": "O verbo 'vertere' (tratar de) rege a preposição 'su' (SU+GLI -> <b>sugli</b>). O local 'nella riunione' usa IN+LA -> <b>nella</b>."
+    },
+    {
+      "id": "preposizioni_articolate-2",
+      "type": "multiple_choice",
+      "prompt": "Ho messo il quadro sopra ______ camino, proprio ______ angolo.",
+      "italianAudio": "Ho messo il quadro sopra al camino, proprio nell'angolo.",
+      "options": [
+        "al, nell'",
+        "il, l'",
+        "al, all'",
+        "il, nell'"
+      ],
+      "answer": "al, nell'",
+      "explanation": "A expressão é 'sopra <b>a</b>l camino'. A preposição para 'angolo' é 'in' (IN+L' -> <b>nell'</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-3",
+      "type": "multiple_choice",
+      "prompt": "La qualità ______ ingredienti influisce ______ sapore finale.",
+      "italianAudio": "La qualità degli ingredienti influisce sul sapore finale.",
+      "options": [
+        "dei, al",
+        "degli, al",
+        "dei, sul",
+        "degli, sul"
+      ],
+      "answer": "degli, sul",
+      "explanation": "A qualidade '<b>di</b>' (DI+GLI -> <b>degli</b>) e 'influire <b>su</b>' (SU+IL -> <b>sul</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-4",
+      "type": "multiple_choice",
+      "prompt": "Il sentiero si snoda ______ bosco fino ______ cima ______ montagna.",
+      "italianAudio": "Il sentiero si snoda nel bosco fino alla cima della montagna.",
+      "options": [
+        "in, a, di",
+        "attraverso il, sulla, della",
+        "nel, sulla, della",
+        "nel, alla, della"
+      ],
+      "answer": "nel, alla, della",
+      "explanation": "'Snodarsi <b>in</b>' (IN+IL -> <b>nel</b>), 'fino <b>a</b>' (A+LA -> <b>alla</b>) e 'la cima <b>di</b>' (DI+LA -> <b>della</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-5",
+      "type": "multiple_choice",
+      "prompt": "L'ho incontrato per caso ______ ufficio postale, vicino ______ sportelli.",
+      "italianAudio": "L'ho incontrato per caso all'ufficio postale, vicino agli sportelli.",
+      "options": [
+        "all', ai",
+        "nell', ai",
+        "all', dai",
+        "all', agli"
+      ],
+      "answer": "all', agli",
+      "explanation": "O local é '<b>a</b>ll'ufficio postale' (A+L' -> <b>all'</b>). 'Vicino <b>a</b>gli sportelli' (A+GLI -> <b>agli</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-6",
+      "type": "multiple_choice",
+      "prompt": "La passione ______ antichi Romani è evidente ______ rovine del Foro.",
+      "italianAudio": "La passione per gli antichi Romani è evidente nelle rovine del Foro.",
+      "options": [
+        "degli, nelle",
+        "per gli, dalle",
+        "per gli, nelle",
+        "degli, dalle"
+      ],
+      "answer": "per gli, nelle",
+      "explanation": "A paixão '<b>per</b>' (PER+GLI -> <b>per gli</b>). As evidências estão '<b>in</b>' (IN+LE -> <b>nelle</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-7",
+      "type": "multiple_choice",
+      "prompt": "Il rispetto ______ anziani è un valore fondamentale ______ nostra società.",
+      "italianAudio": "Il rispetto per gli anziani è un valore fondamentale nella nostra società.",
+      "options": [
+        "per gli, nella",
+        "degli, della",
+        "verso gli, della",
+        "per gli, della"
+      ],
+      "answer": "per gli, nella",
+      "explanation": "Usa-se 'rispetto <b>per</b>' (PER+GLI -> <b>per gli</b>). O local é '<b>in</b>' (IN+LA -> <b>nella</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-8",
+      "type": "multiple_choice",
+      "prompt": "Sono dovuto ricorrere ______ avvocato per un problema ______ condominio.",
+      "italianAudio": "Sono dovuto ricorrere all'avvocato per un problema del condominio.",
+      "options": [
+        "dal, di",
+        "all', di",
+        "dall', del",
+        "all', del"
+      ],
+      "answer": "all', del",
+      "explanation": "'Ricorrere <b>a</b>' (A+L' -> <b>all'</b>). O problema é '<b>di</b>' (DI+IL -> <b>del</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-9",
+      "type": "multiple_choice",
+      "prompt": "L'attenzione ______ dettagli fa la differenza ______ risultato.",
+      "italianAudio": "L'attenzione ai dettagli fa la differenza nel risultato.",
+      "options": [
+        "dei, sul",
+        "ai, nel",
+        "per i, del",
+        "ai, sul"
+      ],
+      "answer": "ai, nel",
+      "explanation": "A atenção '<b>a</b>' (A+I -> <b>ai</b>). A diferença está '<b>in</b>' (IN+IL -> <b>nel</b>)."
+    },
+    {
+      "id": "preposizioni_articolate-10",
+      "type": "multiple_choice",
+      "prompt": "La traduzione ______ Odissea è stata affidata ______ esperti del settore.",
+      "italianAudio": "La traduzione dell'Odissea è stata affidata agli esperti del settore.",
+      "options": [
+        "dall', agli",
+        "dell', ai",
+        "dall', ai",
+        "dell', agli"
+      ],
+      "answer": "dell', agli",
+      "explanation": "A tradução '<b>di</b>' (DI+L' -> <b>dell'</b>). Foi confiada '<b>a</b>' (A+GLI -> <b>agli</b>)."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "Restaurante, Trattoria e Osteria",
+  "track": "viaggio",
+  "order": 5,
+  "description": "Pratique reservas, escolha de pratos (antipasto, primo, secondo, contorno), água e pagamento da conta.",
+  "relatedLessonSlug": "05-restaurante-e-trattoria",
+  "questions": [
+    {
+      "id": "viaggio-rist-1",
+      "type": "dialogue",
+      "context": "Ao chegar para jantar em uma trattoria aconchegante em Roma sem reserva prévia.",
+      "speakerName": "Cameriere",
+      "speakerLineIt": "Buonasera! Benvenuti. Avete una prenotazione?",
+      "speakerLinePt": "Boa noite! Bem-vindos. Vocês têm uma reserva?",
+      "options": [
+        "Buonasera! Non abbiamo prenotato. Avete un tavolo libero per due?",
+        "Sì, vorrei il conto subito, per favore.",
+        "Acqua frizzante e due caffè macchiati.",
+        "Scusi, dov'è il binario quattro?"
+      ],
+      "answer": "Buonasera! Non abbiamo prenotato. Avete un tavolo libero per due?",
+      "explanation": "Educado e natural: <b>Non abbiamo prenotato. Avete un tavolo libero per due?</b> ('Não reservamos. Vocês têm uma mesa livre para dois?')."
+    },
+    {
+      "id": "viaggio-rist-2",
+      "type": "listening",
+      "prompt": "Ouça a pergunta que o garçom faz logo após entregar os cardápios:",
+      "audioTextIt": "Intanto posso portarvi da bere? Acqua naturale o frizzante?",
+      "transcriptPt": "Enquanto isso posso trazer algo para beberem? Água sem gás ou com gás?",
+      "options": [
+        "Ele pergunta se vocês querem beber algo e se preferem água sem gás ou com gás.",
+        "Ele avisa que a cozinha já está fechando.",
+        "Ele pergunta se vocês querem dividir a sobremesa.",
+        "Ele informa o valor do coperto por pessoa."
+      ],
+      "answer": "Ele pergunta se vocês querem beber algo e se preferem água sem gás ou com gás.",
+      "explanation": "<b>Acqua naturale</b> = água mineral sem gás; <b>acqua frizzante</b> (ou <i>gassata</i>) = água com gás."
+    },
+    {
+      "id": "viaggio-rist-3",
+      "type": "multiple_choice",
+      "prompt": "No cardápio italiano, você escolheu um filé de peixe grelhado na seção 'Secondi Piatti' e quer batatas assadas para acompanhar. Onde você encontra o acompanhamento?",
+      "italianAudio": "Come contorno prendo le patate al forno, grazie.",
+      "options": [
+        "Na seção 'Contorni', pois os secondi vêm sem acompanhamento incluso.",
+        "Na seção 'Primi Piatti', junto com os risotos.",
+        "Na seção 'Antipasti'.",
+        "Todo secondo já vem automaticamente com arroz, feijão e salada."
+      ],
+      "answer": "Na seção 'Contorni', pois os secondi vêm sem acompanhamento incluso.",
+      "explanation": "Na Itália, carnes e peixes (<b>secondi</b>) são servidos puros no prato para valorizar o ingrediente, e você escolhe seu acompanhamento favorito em <b>Contorni</b>!"
+    },
+    {
+      "id": "viaggio-rist-4",
+      "type": "word_order",
+      "promptPt": "Estava tudo delicioso! Pode nos trazer a conta, por favor?",
+      "words": ["Era", "tutto", "squisito!", "Ci", "può", "portare", "il", "conto,", "per", "favore?"],
+      "answerIt": "Era tutto squisito! Ci può portare il conto, per favore?",
+      "explanation": "Elogiar dizendo <b>Era tutto squisito!</b> deixa qualquer chef feliz, e <b>Ci può portare il conto, per favore?</b> é a forma perfeita de pedir a conta."
+    },
+    {
+      "id": "viaggio-rist-5",
+      "type": "multiple_choice",
+      "prompt": "Ao olhar a nota fiscal do jantar, você vê a linha 'Coperto (2x): € 4,00'. O que é isso?",
+      "italianAudio": "Il coperto è indicato chiaramente in fondo al menù.",
+      "options": [
+        "A taxa tradicional e legal por pessoa pelo serviço de mesa posta e pão.",
+        "Uma cobrança indevida para turistas.",
+        "O preço da água com gás.",
+        "Um depósito caução que será devolvido na saída."
+      ],
+      "answer": "A taxa tradicional e legal por pessoa pelo serviço de mesa posta e pão.",
+      "explanation": "<b>Il coperto</b> é cobrado tanto de italianos quanto de visitantes em quase todos os restaurantes com serviço de mesa (e vem informado no cardápio)."
+    },
+    {
+      "id": "viaggio-rist-6",
+      "type": "dialogue",
+      "context": "Você quer pedir uma sugestão especial da culinária local ao garçom.",
+      "speakerName": "Adriana",
+      "speakerLineIt": "Vorremmo assaggiare una specialità locale. Che primo piatto ci consiglia?",
+      "speakerLinePt": "Gostaríamos de experimentar uma especialidade local. Que primeiro prato nos recomenda?",
+      "options": [
+        "O garçom vai sugerir uma massa ou risoto típico da região (como Cacio e Pepe em Roma).",
+        "O garçom vai trazer a conta imediatamente.",
+        "O garçom vai indicar o caminho até a farmácia.",
+        "O garçom vai cancelar o seu pedido."
+      ],
+      "answer": "O garçom vai sugerir uma massa ou risoto típico da região (como Cacio e Pepe em Roma).",
+      "explanation": "<b>Che primo piatto ci consiglia?</b> ('Que primeiro prato nos recomenda?') é excelente porque cada região da Itália tem suas próprias massas tradicionais!"
+    }
+  ]
+}

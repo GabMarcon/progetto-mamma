@@ -1,0 +1,92 @@
+{
+  "title": "Passeios, Museus e Direções na Rua",
+  "track": "viaggio",
+  "order": 7,
+  "description": "Entenda indicações de caminho pelas ruas históricas, ingressos de museus e transporte local.",
+  "relatedLessonSlug": "07-passeios-museus-e-direcoes",
+  "questions": [
+    {
+      "id": "viaggio-dir-1",
+      "type": "listening",
+      "prompt": "Você pediu informação em Florença para chegar à Ponte Vecchio. Ouça a orientação:",
+      "audioTextIt": "Vada sempre dritto fino all'incrocio e poi giri a sinistra. È a cinque minuti a piedi.",
+      "transcriptPt": "Vá sempre reto até o cruzamento e depois vire à esquerda. Fica a cinco minutos a pé.",
+      "options": [
+        "Seguir reto até o cruzamento e virar à esquerda (5 minutos a pé).",
+        "Virar à direita imediatamente e pegar um ônibus por 15 minutos.",
+        "Voltar pela mesma rua e atravessar a praça à direita.",
+        "Entrar na estação de metrô em frente."
+      ],
+      "answer": "Seguir reto até o cruzamento e virar à esquerda (5 minutos a pé).",
+      "explanation": "<b>Sempre dritto</b> = sempre reto; <b>all'incrocio</b> = no cruzamento; <b>giri a sinistra</b> = vire à esquerda!"
+    },
+    {
+      "id": "viaggio-dir-2",
+      "type": "word_order",
+      "promptPt": "Com licença, quanto tempo leva para chegar à Piazza San Marco a pé?",
+      "words": ["Mi", "scusi,", "quanto", "ci", "vuole", "per", "arrivare", "a", "Piazza", "San", "Marco", "a", "piedi?"],
+      "answerIt": "Mi scusi, quanto ci vuole per arrivare a Piazza San Marco a piedi?",
+      "explanation": "<b>Quanto ci vuole...?</b> ('Quanto tempo leva...?') + <b>a piedi</b> ('a pé') formam uma das perguntas mais úteis em passeios!"
+    },
+    {
+      "id": "viaggio-dir-3",
+      "type": "dialogue",
+      "context": "Na entrada dos Museus do Vaticano com sua reserva impressa/no celular.",
+      "speakerName": "Atendente do Museu",
+      "speakerLineIt": "Buongiorno! Ha già la prenotazione online o deve acquistare il biglietto?",
+      "speakerLinePt": "Bom dia! Já tem a reserva online ou precisa comprar o ingresso?",
+      "options": [
+        "Ho già la prenotazione per le dieci! Vorrei anche l'audioguida in portoghese, se c'è.",
+        "Vorrei un chilo di gelato al limone, grazie.",
+        "La mia valigia è rimasta in aeroporto.",
+        "Siamo in ritardo sul binario cinque."
+      ],
+      "answer": "Ho già la prenotazione per le dieci! Vorrei anche l'audioguida in portoghese, se c'è.",
+      "explanation": "Informa que já tem o horário reservado e pergunta educadamente pelo <b>audioguida in portoghese</b>!"
+    },
+    {
+      "id": "viaggio-dir-4",
+      "type": "multiple_choice",
+      "prompt": "Em Veneza não circulam carros nem ônibus com rodas nos canais históricos. Como se chama o barco de transporte público que percorre o Grande Canal?",
+      "italianAudio": "Prendiamo il vaporetto linea uno sul Canal Grande!",
+      "options": [
+        "Il vaporetto",
+        "Il motorino",
+        "La metropolitana",
+        "Il pullman"
+      ],
+      "answer": "Il vaporetto",
+      "explanation": "O <b>vaporetto</b> é o barco-ônibus público de Veneza (a <i>Linea 1</i> faz um passeio panorâmico incrível por todo o Grande Canal!)."
+    },
+    {
+      "id": "viaggio-dir-5",
+      "type": "multiple_choice",
+      "prompt": "Se uma placa na entrada de uma basílica famosa disser 'Ingresso consentito solo con spalle e ginocchia coperte', o que é exigido?",
+      "italianAudio": "Per entrare in basilica bisogna avere spalle e ginocchia coperte.",
+      "options": [
+        "Entrar com ombros (spalle) e joelhos (ginocchia) cobertos.",
+        "Entrar descalça e sem bolsa.",
+        "Proibido tirar fotos mesmo sem flash.",
+        "Entrada permitida apenas para moradores locais."
+      ],
+      "answer": "Entrar com ombros (spalle) e joelhos (ginocchia) cobertos.",
+      "explanation": "<b>Spalle</b> = ombros e <b>ginocchia</b> = joelhos. Ter um lenço leve na bolsa resolve isso em segundos nos dias quentes!"
+    },
+    {
+      "id": "viaggio-dir-6",
+      "type": "dialogue",
+      "context": "Durante uma visita longa a um museu, você procura o toalete.",
+      "speakerName": "Funcionária",
+      "speakerLineIt": "Mi dica, signora, cerca l'uscita?",
+      "speakerLinePt": "Diga-me, senhora, procura a saída?",
+      "options": [
+        "No, grazie! Cerco la toilette, mi sa dire dov'è?",
+        "Sì, vorrei pagare il coperto.",
+        "Cerco il camerino per provare questa gonna.",
+        "Prendo una compressa dopo i pasti."
+      ],
+      "answer": "No, grazie! Cerco la toilette, mi sa dire dov'è?",
+      "explanation": "<b>Cerco la toilette (ou il bagno), mi sa dire dov'è?</b> é super polido e claro."
+    }
+  ]
+}

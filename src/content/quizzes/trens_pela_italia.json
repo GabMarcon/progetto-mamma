@@ -1,0 +1,91 @@
+{
+  "title": "Trens pela Itália (Frecciarossa & Estações)",
+  "track": "viaggio",
+  "order": 3,
+  "description": "Entenda anúncios de plataforma (binario), número de vagão, validação de bilhetes e conexões.",
+  "relatedLessonSlug": "03-trens-pela-italia",
+  "questions": [
+    {
+      "id": "viaggio-treno-1",
+      "type": "listening",
+      "prompt": "Ouça com atenção o anúncio do alto-falante da estação e identifique a informação principal:",
+      "audioTextIt": "Il treno Frecciarossa per Firenze Santa Maria Novella è in partenza dal binario sette.",
+      "transcriptPt": "O trem Frecciarossa para Florença Santa Maria Novella está partindo da plataforma sete.",
+      "options": [
+        "O trem para Florença vai partir da plataforma (binario) 7.",
+        "O trem para Florença está atrasado em 7 minutos.",
+        "Você precisa trocar para o vagão (carrozza) número 7.",
+        "O trem para Veneza chegou na plataforma 17."
+      ],
+      "answer": "O trem para Florença vai partir da plataforma (binario) 7.",
+      "explanation": "<b>In partenza dal binario sette</b> significa 'partindo da plataforma 7'. Fique sempre de olho na coluna <i>Binario</i> nos painéis luminosos!"
+    },
+    {
+      "id": "viaggio-treno-2",
+      "type": "multiple_choice",
+      "prompt": "Você vai viajar para a ilha histórica de Veneza (onde ficam os canais e San Marco). Para qual estação deve comprar seu bilhete?",
+      "italianAudio": "Prendiamo il treno diretto fino a Venezia Santa Lucia.",
+      "options": [
+        "Venezia Santa Lucia",
+        "Venezia Mestre",
+        "Firenze Campo di Marte",
+        "Milano Porta Garibaldi"
+      ],
+      "answer": "Venezia Santa Lucia",
+      "explanation": "<b>Venezia Santa Lucia</b> é a estação final já dentro da ilha de Veneza, de frente para o Grande Canal! <i>Venezia Mestre</i> fica na parte continental, antes da ponte."
+    },
+    {
+      "id": "viaggio-treno-3",
+      "type": "dialogue",
+      "context": "Você comprou um bilhete regional de papel (sem assento marcado) para visitar Pisa saindo de Florença.",
+      "speakerName": "Fiscal na Plataforma",
+      "speakerLineIt": "Signora, prima di salire sul treno regionale deve convalidare il biglietto alla macchinetta verde.",
+      "speakerLinePt": "Senhora, antes de subir no trem regional precisa validar o bilhete na maquininha verde.",
+      "options": [
+        "Ah, grazie mille! Vado subito a convalidarlo.",
+        "Non importa, preferisco il posto vicino al finestrino.",
+        "Il treno è arrivato in anticipo.",
+        "Vorrei un caffè al banco, per favore."
+      ],
+      "answer": "Ah, grazie mille! Vado subito a convalidarlo.",
+      "explanation": "Bilhetes regionais físicos sem hora marcada precisam sempre ser carimbados (<b>convalidati</b>) antes do embarque; agradecer e validar imediatamente evita multa a bordo!"
+    },
+    {
+      "id": "viaggio-treno-4",
+      "type": "word_order",
+      "promptPt": "Nosso trem é o vagão quatro, assento doze perto da janela.",
+      "words": ["Il", "nostro", "treno", "è", "carrozza", "quattro,", "posto", "dodici", "finestrino."],
+      "answerIt": "Il nostro treno è carrozza quattro, posto dodici finestrino.",
+      "explanation": "Três palavras de ouro no bilhete italiano: <b>binario</b> (plataforma), <b>carrozza</b> (vagão) e <b>posto finestrino / corridoio</b> (assento na janela / corredor)."
+    },
+    {
+      "id": "viaggio-treno-5",
+      "type": "listening",
+      "prompt": "Ouça o aviso sobre o seu trem para Milão:",
+      "audioTextIt": "Informiamo i signori viaggiatori che il treno per Milano Centrale viaggia con quindici minuti di ritardo.",
+      "transcriptPt": "Informamos aos senhores passageiros que o trem para Milano Centrale viaja com quinze minutos de atraso.",
+      "options": [
+        "O trem para Milão está com 15 minutos de atraso.",
+        "O trem para Milão foi cancelado hoje.",
+        "O trem para Milão vai sair 15 minutos adiantado.",
+        "A plataforma do trem mudou para o número 15."
+      ],
+      "answer": "O trem para Milão está com 15 minutos de atraso.",
+      "explanation": "<b>Quindici minuti di ritardo</b> = 15 minutos de atraso. Tranquilidade total: basta aguardar o painel atualizar!"
+    },
+    {
+      "id": "viaggio-treno-6",
+      "type": "multiple_choice",
+      "prompt": "A bordo do Frecciarossa, o fiscal passa pedindo: 'Buongiorno, biglietti prego!'. O que você deve fazer?",
+      "italianAudio": "Ecco il codice QR della nostra prenotazione, prego!",
+      "options": [
+        "Mostrar o QR Code (ou código PNR) do seu bilhete no celular ou impresso.",
+        "Descer na próxima estação para carimbar o bilhete.",
+        "Pagar uma taxa extra em dinheiro pelo assento.",
+        "Ir até o vagão-restaurante."
+      ],
+      "answer": "Mostrar o QR Code (ou código PNR) do seu bilhete no celular ou impresso.",
+      "explanation": "Nos trens de alta velocidade (Frecciarossa e Italo), o bilhete digital no celular já vem validado; basta mostrar o <b>codice QR</b> ao fiscal!"
+    }
+  ]
+}

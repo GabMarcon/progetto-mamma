@@ -1,0 +1,104 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import ExerciseEngine, { type EngineQuestion } from '@/components/exercises/ExerciseEngine';
+import { getCollection } from 'astro:content';
+import { CheckCircle2, GraduationCap } from 'lucide-react';
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+
+const allQuizzes = await getCollection('quizzes');
+const quizMap = new Map(allQuizzes.map((q) => [q.id, q]));
+
+let reviewQuestions: EngineQuestion[] = [];
+let masteredTotal = 0;
+
+if (user && supabase) {
+  const [activeRes, masteredRes] = await Promise.all([
+    supabase
+      .from('review_queue')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('mastered', false)
+      .order('wrong_count', { ascending: false })
+      .order('last_reviewed_at', { ascending: true })
+      .limit(15),
+    supabase
+      .from('review_queue')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', user.id)
+      .eq('mastered', true),
+  ]);
+
+  masteredTotal = masteredRes.count ?? 0;
+
+  for (const row of activeRes.data ?? []) {
+    const sourceQuiz = quizMap.get(row.quiz_slug);
+    const foundQuestion = sourceQuiz?.data.questions.find((q) => q.id === row.question_id);
+    if (sourceQuiz && foundQuestion) {
+      reviewQuestions.push({
+        ...foundQuestion,
+        quizSlug: sourceQuiz.id,
+        quizTitle: `Revisão • ${sourceQuiz.data.title}`,
+        consecutiveCorrect: row.consecutive_correct,
+      });
+    }
+  }
+}
+---
+
+<AppLayout title="Caderno de Revisão" activeSection="revisao">
+  <header class="mb-7 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-widest text-bosco">
+        Aprendizado Inteligente
+      </span>
+      <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">Caderno de Revisão</h1>
+      <p class="text-stone-600 mt-2">
+        Questões que merecem uma segunda olhada. Ao acertar <strong>2 vezes seguidas</strong>, o item é marcado como dominado!
+      </p>
+    </div>
+
+    {
+      masteredTotal > 0 && (
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 shrink-0">
+          <CheckCircle2 className="w-4 h-4" />
+          {masteredTotal} {masteredTotal === 1 ? 'item já dominado' : 'itens já dominados'}
+        </span>
+      )
+    }
+  </header>
+
+  {
+    reviewQuestions.length === 0 ? (
+      <div class="rounded-3xl bg-white border border-stone-200 p-8 sm:p-12 text-center shadow-xs">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto mb-4">
+          <CheckCircle2 className="w-7 h-7" />
+        </div>
+        <h2 class="font-serif text-2xl font-bold text-stone-900">
+          Tudo em dia por aqui, Adriana!
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 mt-2 max-w-md mx-auto">
+          Você não tem nenhuma questão pendente no Caderno de Revisão no momento. Continue praticando nos quizzes para testar novos tópicos!
+        </p>
+        <a
+          href="/praticare"
+          class="mt-6 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-bosco text-white font-bold text-sm hover:bg-bosco-hover transition-colors"
+        >
+          <GraduationCap className="w-4 h-4" />
+          <span>Ir para Quizzes & Desafios</span>
+        </a>
+      </div>
+    ) : (
+      <ExerciseEngine
+        client:load
+        mode="review"
+        quizSlug="revisao"
+        title="Caderno de Revisão"
+        backHref="/praticare"
+        backLabel="Voltar aos Quizzes"
+        questions={reviewQuestions}
+      />
+    )
+  }
+</AppLayout>

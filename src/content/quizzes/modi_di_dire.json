@@ -1,0 +1,149 @@
+{
+  "title": "Expressões Idiomáticas (Modi di Dire)",
+  "track": "grammatica",
+  "order": 9,
+  "description": "Expressões autênticas para entender e falar como os italianos.",
+  "relatedLessonSlug": "09-modi-di-dire",
+  "questions": [
+    {
+      "id": "modi_di_dire-1",
+      "type": "multiple_choice",
+      "prompt": "Hai un esame importante domani? Allora, ______!",
+      "italianAudio": "Hai un esame importante domani? Allora, in bocca al lupo!",
+      "options": [
+        "rompi una gamba",
+        "buona fortuna",
+        "in bocca al lupo",
+        "auguri"
+      ],
+      "answer": "in bocca al lupo",
+      "explanation": "<b>In bocca al lupo!</b> é a forma idiomática e mais comum para desejar boa sorte em situações de desafio. A resposta correta é 'Crepi!'."
+    },
+    {
+      "id": "modi_di_dire-2",
+      "type": "multiple_choice",
+      "prompt": "Quel politico parla molto ma non conclude niente. È tutto ______.",
+      "italianAudio": "Quel politico parla molto ma non conclude niente. È tutto fumo negli occhi.",
+      "options": [
+        "arrosto",
+        "fumo negli occhi",
+        "succo del discorso",
+        "brodo"
+      ],
+      "answer": "fumo negli occhi",
+      "explanation": "<b>Fumo negli occhi</b> (fumaça nos olhos) é uma expressão para algo que parece bom, mas é enganoso e sem substância."
+    },
+    {
+      "id": "modi_di_dire-3",
+      "type": "multiple_choice",
+      "prompt": "Ho lavorato 12 ore di fila, sono veramente ______.",
+      "italianAudio": "Ho lavorato 12 ore di fila, sono veramente a pezzi.",
+      "options": [
+        "cotto",
+        "stanco morto",
+        "a pezzi",
+        "distrutto"
+      ],
+      "answer": "a pezzi",
+      "explanation": "Todas as opções significam 'muito cansado', mas <b>essere a pezzi</b> (estar em pedaços) é uma expressão idiomática muito forte e comum."
+    },
+    {
+      "id": "modi_di_dire-4",
+      "type": "multiple_choice",
+      "prompt": "Non so decidere, ho ______: non so se accettare o no.",
+      "italianAudio": "Non so decidere, ho l'imbarazzo della scelta: non so se accettare o no.",
+      "options": [
+        "un'idea fissa",
+        "la pulce nell'orecchio",
+        "il dente avvelenato",
+        "l'imbarazzo della scelta"
+      ],
+      "answer": "l'imbarazzo della scelta",
+      "explanation": "<b>Avere l'imbarazzo della scelta</b> significa ter tantas opções boas que é difícil escolher. É uma expressão positiva."
+    },
+    {
+      "id": "modi_di_dire-5",
+      "type": "multiple_choice",
+      "prompt": "Smettila di lamentarti! Stai cercando ______.",
+      "italianAudio": "Smettila di lamentarti! Stai cercando il pelo nell'uovo.",
+      "options": [
+        "il bandolo della matassa",
+        "il pelo nell'uovo",
+        "l'ago nel pagliaio",
+        "la quadratura del cerchio"
+      ],
+      "answer": "il pelo nell'uovo",
+      "explanation": "<b>Cercare il pelo nell'uovo</b> (procurar o pelo no ovo) significa ser excessivamente meticuloso ou procurar defeitos mínimos."
+    },
+    {
+      "id": "modi_di_dire-6",
+      "type": "multiple_choice",
+      "prompt": "Ha capito che avevo mentito, mi ha ______ subito.",
+      "italianAudio": "Ha capito che avevo mentito, mi ha sgamato subito.",
+      "options": [
+        "beccato",
+        "sgamato",
+        "scoperto",
+        "visto"
+      ],
+      "answer": "sgamato",
+      "explanation": "<b>Sgamare</b> é um termo coloquial muito comum que significa 'pegar no flagra', 'sacar' a verdade ou um truque."
+    },
+    {
+      "id": "modi_di_dire-7",
+      "type": "multiple_choice",
+      "prompt": "Non ti fidare di lui, è conosciuto per ______.",
+      "italianAudio": "Non ti fidare di lui, è conosciuto per tirare il pacco.",
+      "options": [
+        "fare la spia",
+        "menare il can per l'aia",
+        "tirare il pacco",
+        "vendere fumo"
+      ],
+      "answer": "tirare il pacco",
+      "explanation": "<b>Tirare il pacco</b> é uma gíria que significa não cumprir um combinado, dar um 'bolo' ou um calote."
+    },
+    {
+      "id": "modi_di_dire-8",
+      "type": "multiple_choice",
+      "prompt": "Dopo la sua promozione, si è un po' ______.",
+      "italianAudio": "Dopo la sua promozione, si è un po' montato la testa.",
+      "options": [
+        "dato delle arie",
+        "alzato la cresta",
+        "montato la testa",
+        "sentito un re"
+      ],
+      "answer": "montato la testa",
+      "explanation": "<b>Montarsi la testa</b> é a expressão mais comum para dizer que alguém ficou arrogante ou convencido depois de um sucesso."
+    },
+    {
+      "id": "modi_di_dire-9",
+      "type": "multiple_choice",
+      "prompt": "Non devi dirmi tutto nei minimi dettagli, vai ______.",
+      "italianAudio": "Non devi dirmi tutto nei minimi dettagli, vai al sodo.",
+      "options": [
+        "al dunque",
+        "al punto",
+        "al centro",
+        "al sodo"
+      ],
+      "answer": "al sodo",
+      "explanation": "<b>Andare al sodo</b> (ir para o sólido) significa ir direto ao ponto, focar no essencial da questão."
+    },
+    {
+      "id": "modi_di_dire-10",
+      "type": "multiple_choice",
+      "prompt": "Ho provato a spiegarglielo in tutti i modi, ma è come ______.",
+      "italianAudio": "Ho provato a spiegarglielo in tutti i modi, ma è come parlare al muro.",
+      "options": [
+        "parlare al muro",
+        "predicare nel deserto",
+        "fare un buco nell'acqua",
+        "piangere sul latte versato"
+      ],
+      "answer": "parlare al muro",
+      "explanation": "<b>Parlare al muro</b> (falar com a parede) é a expressão perfeita para quando se fala com alguém que não escuta ou não entende."
+    }
+  ]
+}

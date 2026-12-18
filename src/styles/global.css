@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crema: #faf8f5;
+  --color-crema-dark: #f1ede6;
+  --color-bosco: #14532d;
+  --color-bosco-hover: #166534;
+  --color-bosco-soft: #ecfdf5;
+  --color-terracotta: #b91c1c;
+  --color-terracotta-hover: #991b1b;
+  --color-terracotta-soft: #fef2f2;
+  --color-oro: #b45309;
+  --color-oro-soft: #fffbeb;
+  --color-inchiostro: #1c1917;
+  --color-pietra: #57534e;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-crema);
+    color: var(--color-inchiostro);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-crema);
+  }
+}
+
+/* Barra tricolor italiana sutil */
+.tricolore-bar {
+  background: linear-gradient(
+    90deg,
+    #15803d 0%,
+    #15803d 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #dc2626 66.66%,
+    #dc2626 100%
+  );
+}
+
+/* Tipografia editorial confortável para as lições MDX */
+.prose-study {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #292524;
+}
+
+.prose-study h2 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-bosco);
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #e7e2d8;
+}
+
+.prose-study h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1c1917;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-study p {
+  margin-bottom: 1.1rem;
+}
+
+.prose-study ul,
+.prose-study ol {
+  margin: 0.9rem 0 1.25rem 1.4rem;
+}
+
+.prose-study ul {
+  list-style-type: disc;
+}
+
+.prose-study ol {
+  list-style-type: decimal;
+}
+
+.prose-study li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-study strong {
+  color: #1c1917;
+  font-weight: 700;
+}
+
+.prose-study em {
+  font-family: var(--font-serif);
+  color: var(--color-bosco);
+}
+
+.prose-study table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  background: #ffffff;
+  border: 1px solid #e5e0d5;
+  border-radius: 0.875rem;
+  overflow: hidden;
+  font-size: 0.975rem;
+}
+
+.prose-study th {
+  background-color: #f5f2eb;
+  color: var(--color-bosco);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e5e0d5;
+}
+
+.prose-study td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f0ece3;
+}
+
+.prose-study tr:last-child td {
+  border-bottom: none;
+}
+
+.prose-study tr:nth-child(even) td {
+  background-color: #fcfbf9;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.35s ease-out both;
+}

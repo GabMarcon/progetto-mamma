@@ -1,0 +1,85 @@
+---
+import AppLayout from '@/layouts/AppLayout.astro';
+import { getCollection } from 'astro:content';
+import { MapPin, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
+
+const lessons = (await getCollection('viaggio')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const user = Astro.locals.user;
+const supabase = Astro.locals.supabase;
+const completedSet = new Set<string>();
+
+if (user && supabase) {
+  const { data } = await supabase
+    .from('lesson_progress')
+    .select('lesson_slug')
+    .eq('user_id', user.id)
+    .eq('track', 'viaggio')
+    .eq('completed', true);
+
+  for (const row of data ?? []) {
+    completedSet.add(row.lesson_slug);
+  }
+}
+---
+
+<AppLayout title="Pronta per l'Italia" activeSection="viaggio">
+  <header class="mb-8">
+    <span class="text-xs font-bold uppercase tracking-widest text-bosco">Trilha de Viagem</span>
+    <h1 class="font-serif text-3xl font-bold text-stone-900 mt-1">Pronta per l'Italia</h1>
+    <p class="text-stone-600 mt-2">
+      Situações reais do roteiro clássico italiano — do desembarque no aeroporto ao pedido na trattoria.
+    </p>
+  </header>
+
+  <div class="space-y-4">
+    {
+      lessons.map((lesson) => {
+        const isDone = completedSet.has(lesson.id);
+        return (
+          <a
+            href={`/viaggio/${lesson.id}`}
+            class:list={[
+              'group block rounded-2xl bg-white border p-5 sm:p-6 shadow-xs hover:border-bosco hover:shadow-sm transition-all',
+              isDone ? 'border-emerald-300/90' : 'border-stone-200',
+            ]}
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-bosco-soft text-bosco">
+                  Etapa {lesson.data.order}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-stone-600 bg-stone-100 px-2.5 py-0.5 rounded-full">
+                  <MapPin className="w-3 h-3" />
+                  {lesson.data.cityContext}
+                </span>
+                {isDone && (
+                  <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Concluída
+                  </span>
+                )}
+              </div>
+              <span class="inline-flex items-center gap-1 text-xs text-stone-500 font-medium">
+                <Clock className="w-3.5 h-3.5" />
+                {lesson.data.estimatedMinutes} min
+              </span>
+            </div>
+
+            <h2 class="font-serif text-xl font-bold text-stone-900 group-hover:text-bosco transition-colors">
+              {lesson.data.title}
+            </h2>
+            <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">{lesson.data.summary}</p>
+
+            <div class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-bosco">
+              <span>{isDone ? 'Revisar situação' : 'Estudar situação'}</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </a>
+        );
+      })
+    }
+  </div>
+</AppLayout>
