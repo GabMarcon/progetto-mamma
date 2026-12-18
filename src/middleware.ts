@@ -1,5 +1,8 @@
 import { defineMiddleware } from 'astro:middleware';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient, isSupabaseConfigured } from '@/lib/supabase/server';
+import type { Database } from '@/lib/supabase/database.types';
+import type { ShellData } from './env';
 
 const PUBLIC_PATHS = new Set([
   '/login',
@@ -7,6 +10,35 @@ const PUBLIC_PATHS = new Set([
   '/favicon.svg',
   '/manifest.webmanifest',
 ]);
+
+async function fetchShellData(
+  supabase: SupabaseClient<Database>,
+  userId: string
+): Promise<ShellData> {
+  const [profileRes, reviewRes] = await Promise.all([
+    supabase.from('profiles').select('*').eq('user_id', userId).maybeSingle(),
+    supabase
+      .from('review_queue')
+      .select('id', { count: 'exact', head: true })
+      .eq('user_id', userId)
+      .eq('mastered', false),
+  ]);
+
+  let profile = profileRes.data;
+  if (!profile) {
+    const { data: created } = await supabase
+      .from('profiles')
+      .upsert({ user_id: userId, display_name: 'Adriana' }, { onConflict: 'user_id' })
+      .select('*')
+      .single();
+    profile = created;
+  }
+
+  return {
+    profile,
+    pendingReviews: reviewRes.count ?? 0,
+  };
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
@@ -26,6 +58,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.user = null;
   context.locals.profile = null;
   context.locals.pendingReviews = 0;
+  context.locals.shellPromise = null;
 
   if (!isSupabaseConfigured()) {
     return next();
@@ -35,10 +68,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const supabase = createSupabaseServerClient(context.request, context.cookies, extraHeaders);
   context.locals.supabase = supabase;
 
-  // Valida o JWT diretamente junto ao Supabase Auth (nunca confia apenas em getSession no servidor)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Valida a assinatura criptográfica do JWT localmente via JWKS (~1ms após o 1º request, sem ir ao servidor Auth!)
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const claims = claimsData?.claims;
+  const user =
+    claims && typeof claims.sub === 'string'
+      ? { id: claims.sub, email: typeof claims.email === 'string' ? claims.email : '' }
+      : null;
 
   context.locals.user = user;
 
@@ -58,39 +94,27 @@ export const onRequest = defineMiddleware(async (context, next) => {
     return context.redirect('/');
   }
 
-  // Carrega perfil e contagem de revisões pendentes para todas as páginas autenticadas
+  // Dispara busca de perfil e revisões SEM bloquear next() (roda em paralelo com as queries da página!)
   if (user && !pathname.startsWith('/api/')) {
-    const [profileRes, reviewRes] = await Promise.all([
-      supabase.from('profiles').select('*').eq('user_id', user.id).maybeSingle(),
-      supabase
-        .from('review_queue')
-        .select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('mastered', false),
-    ]);
-
-    if (!profileRes.data) {
-      const { data: createdProfile } = await supabase
-        .from('profiles')
-        .upsert(
-          { user_id: user.id, display_name: 'Adriana' },
-          { onConflict: 'user_id' }
-        )
-        .select('*')
-        .single();
-      context.locals.profile = createdProfile;
-    } else {
-      context.locals.profile = profileRes.data;
-    }
-
-    context.locals.pendingReviews = reviewRes.count ?? 0;
+    context.locals.shellPromise = fetchShellData(supabase, user.id).then((shell) => {
+      context.locals.profile = shell.profile;
+      context.locals.pendingReviews = shell.pendingReviews;
+      return shell;
+    });
   }
 
   const response = await next();
 
-  // Garante que páginas autenticadas nunca sejam cacheadas em CDNs intermediárias
-  if (user || extraHeaders.has('Cache-Control')) {
+  // Nunca permite cache em CDNs compartilhadas (segurança de sessão)
+  response.headers.set('CDN-Cache-Control', 'no-store');
+  response.headers.set('Vercel-CDN-Cache-Control', 'no-store');
+  response.headers.set('Vary', 'Cookie');
+
+  if (extraHeaders.has('Cache-Control') || context.request.method !== 'GET' || pathname.startsWith('/api/')) {
     response.headers.set('Cache-Control', 'private, no-cache, no-store, must-revalidate');
+  } else {
+    // Permite ao navegador do próprio usuário reaproveitar o prefetch de toque/hover por 3 segundos
+    response.headers.set('Cache-Control', 'private, max-age=3, must-revalidate');
   }
 
   return response;

@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@/styles/global.css';
 
 interface Props {
@@ -13,7 +14,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -29,11 +30,51 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <link
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <ClientRouter fallback="swap" />
   </head>
   <body class="bg-crema text-inchiostro antialiased selection:bg-bosco selection:text-white">
+    <div id="nav-loading-bar" aria-hidden="true"></div>
     <slot />
+
+    <script>
+      let loadingTimer: number | undefined;
+
+      document.addEventListener('astro:before-preparation', () => {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        window.clearTimeout(loadingTimer);
+        loadingTimer = window.setTimeout(() => {
+          document.getElementById('nav-loading-bar')?.classList.add('is-loading');
+        }, 40);
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        window.clearTimeout(loadingTimer);
+        document.getElementById('nav-loading-bar')?.classList.remove('is-loading');
+      });
+
+      document.addEventListener('astro:page-load', () => {
+        window.clearTimeout(loadingTimer);
+        document.getElementById('nav-loading-bar')?.classList.remove('is-loading');
+      });
+    </script>
   </body>
 </html>

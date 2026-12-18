@@ -43,7 +43,7 @@ const errorMessage = errorParam ? errorMessages[errorParam] ?? errorMessages.ser
           )
         }
 
-        <form action="/api/auth/login" method="POST" class="space-y-5">
+        <form action="/api/auth/login" method="POST" data-astro-reload class="space-y-5">
           <div>
             <label for="email" class="block text-sm font-bold text-stone-800 mb-1.5">
               Seu E-mail
@@ -99,15 +99,17 @@ const errorMessage = errorParam ? errorMessages[errorParam] ?? errorMessages.ser
   </div>
 
   <script>
-    const toggleBtn = document.getElementById('toggle-password');
-    const passwordInput = document.getElementById('password') as HTMLInputElement | null;
+    document.addEventListener('astro:page-load', () => {
+      const toggleBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password') as HTMLInputElement | null;
 
-    if (toggleBtn && passwordInput) {
-      toggleBtn.addEventListener('click', () => {
-        const isHidden = passwordInput.type === 'password';
-        passwordInput.type = isHidden ? 'text' : 'password';
-        toggleBtn.textContent = isHidden ? 'Ocultar' : 'Mostrar';
-      });
-    }
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = passwordInput.type === 'password';
+          passwordInput.type = isHidden ? 'text' : 'password';
+          toggleBtn.textContent = isHidden ? 'Ocultar' : 'Mostrar';
+        });
+      }
+    });
   </script>
 </BaseLayout>

@@ -18,15 +18,20 @@ const grammaticaQuizzes = allQuizzes
 
 const user = Astro.locals.user;
 const supabase = Astro.locals.supabase;
-const pendingReviews = Astro.locals.pendingReviews ?? 0;
+let pendingReviews = 0;
 
 const bestScores = new Map<string, { score: number; total: number }>();
 
 if (user && supabase) {
-  const { data } = await supabase
-    .from('quiz_attempts')
-    .select('quiz_slug, score, total_questions')
-    .eq('user_id', user.id);
+  const [shell, { data }] = await Promise.all([
+    Astro.locals.shellPromise,
+    supabase
+      .from('quiz_attempts')
+      .select('quiz_slug, score, total_questions')
+      .eq('user_id', user.id),
+  ]);
+
+  pendingReviews = shell?.pendingReviews ?? 0;
 
   for (const row of data ?? []) {
     const prev = bestScores.get(row.quiz_slug);

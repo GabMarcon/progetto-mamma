@@ -28,13 +28,15 @@ interface Props {
   pendingReviews?: number;
 }
 
+const shell = Astro.locals.shellPromise ? await Astro.locals.shellPromise : null;
+
 const {
   title,
   description,
   activeSection = 'inicio',
-  userName = Astro.locals.profile?.display_name ?? 'Adriana',
-  streakDays = Astro.locals.profile?.current_streak ?? 0,
-  pendingReviews = Astro.locals.pendingReviews ?? 0,
+  userName = shell?.profile?.display_name ?? Astro.locals.profile?.display_name ?? 'Adriana',
+  streakDays = shell?.profile?.current_streak ?? Astro.locals.profile?.current_streak ?? 0,
+  pendingReviews = shell?.pendingReviews ?? Astro.locals.pendingReviews ?? 0,
 } = Astro.props;
 
 const navItems = [
@@ -96,7 +98,7 @@ const mobileNavItems = navItems.filter(
       <div class="tricolore-bar h-1.5 w-full"></div>
 
       <div class="p-6 border-b border-stone-100">
-        <a href="/" class="block group">
+        <a href="/" data-astro-prefetch="hover" class="block group">
           <span class="text-xs font-bold uppercase tracking-widest text-bosco">
             Italiano per {userName}
           </span>
@@ -115,8 +117,10 @@ const mobileNavItems = navItems.filter(
             return (
               <a
                 href={item.href}
+                data-astro-prefetch="hover"
+                data-desktop-nav
                 class:list={[
-                  'flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all',
+                  'flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-colors',
                   isActive
                     ? 'bg-bosco text-white shadow-xs'
                     : 'text-stone-700 hover:bg-crema-dark hover:text-bosco',
@@ -179,11 +183,11 @@ const mobileNavItems = navItems.filter(
       </div>
     </aside>
 
-    <!-- CABEÇALHO COMPACTO MOBILE -->
-    <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90">
+    <!-- CABEÇALHO COMPACTO MOBILE (bg-white sólido sem backdrop-blur pesado para máxima fluidez de GPU) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white border-b border-stone-200">
       <div class="tricolore-bar h-1 w-full"></div>
       <div class="px-3.5 h-14 flex items-center justify-between gap-2">
-        <a href="/" class="flex items-center gap-2 min-w-0">
+        <a href="/" data-astro-prefetch="tap" class="flex items-center gap-2 min-w-0">
           <span class="w-8 h-8 rounded-lg bg-bosco text-white font-serif font-bold text-sm flex items-center justify-center shrink-0">
             PM
           </span>
@@ -200,8 +204,9 @@ const mobileNavItems = navItems.filter(
         <div class="flex items-center gap-1.5 shrink-0">
           <a
             href="/caderno"
+            data-astro-prefetch="tap"
             class:list={[
-              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors',
+              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors active:scale-95',
               activeSection === 'caderno'
                 ? 'bg-bosco text-white border-bosco'
                 : 'bg-crema text-stone-700 border-stone-200',
@@ -213,8 +218,9 @@ const mobileNavItems = navItems.filter(
 
           <a
             href="/praticare/revisao"
+            data-astro-prefetch="tap"
             class:list={[
-              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors',
+              'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-colors active:scale-95',
               activeSection === 'revisao'
                 ? 'bg-bosco text-white border-bosco'
                 : 'bg-crema text-stone-700 border-stone-200',
@@ -244,14 +250,14 @@ const mobileNavItems = navItems.filter(
 
     <!-- CONTEÚDO PRINCIPAL -->
     <main class="flex-1 lg:pl-72 pb-24 lg:pb-12">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 animate-fade-in">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10">
         <slot />
       </div>
     </main>
 
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (ESTILO APP / PWA) -->
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (bg-white sólido + resposta visual instantânea ao toque) -->
     <nav
-      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1 py-1.5"
+      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 px-1 py-1.5"
       aria-label="Navegação inferior"
     >
       <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
@@ -262,8 +268,10 @@ const mobileNavItems = navItems.filter(
             return (
               <a
                 href={item.href}
+                data-astro-prefetch="tap"
+                data-mobile-nav
                 class:list={[
-                  'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors',
+                  'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors active:scale-95',
                   isActive
                     ? 'text-bosco font-bold bg-bosco-soft/80'
                     : 'text-stone-500 font-medium',
@@ -282,7 +290,7 @@ const mobileNavItems = navItems.filter(
   <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA (EVITA CLIQUE ACIDENTAL) -->
   <dialog
     id="logout-dialog"
-    class="m-auto rounded-3xl border border-stone-200 bg-white p-6 sm:p-7 shadow-xl max-w-sm w-[calc(100%-2rem)] backdrop:bg-stone-900/40 backdrop:backdrop-blur-xs"
+    class="m-auto rounded-3xl border border-stone-200 bg-white p-6 sm:p-7 shadow-xl max-w-sm w-[calc(100%-2rem)] backdrop:bg-stone-900/40"
   >
     <h2 class="font-serif text-xl font-bold text-stone-900">Deseja sair da sua conta?</h2>
     <p class="text-sm text-stone-600 mt-2 leading-relaxed">
@@ -298,7 +306,7 @@ const mobileNavItems = navItems.filter(
         Continuar conectada
       </button>
 
-      <form action="/api/auth/logout" method="POST" class="w-full sm:w-auto">
+      <form action="/api/auth/logout" method="POST" data-astro-reload class="w-full sm:w-auto">
         <button
           type="submit"
           class="w-full py-3 px-4 rounded-xl border border-stone-300 text-terracotta font-bold text-sm hover:bg-terracotta-soft hover:border-red-200 transition-colors cursor-pointer"
@@ -310,20 +318,49 @@ const mobileNavItems = navItems.filter(
   </dialog>
 
   <script>
-    const dialog = document.getElementById('logout-dialog') as HTMLDialogElement | null;
-    const cancelBtn = document.getElementById('cancel-logout');
-    const triggers = document.querySelectorAll('[data-open-logout]');
+    function setupAppShell() {
+      const dialog = document.getElementById('logout-dialog') as HTMLDialogElement | null;
+      const cancelBtn = document.getElementById('cancel-logout');
+      const triggers = document.querySelectorAll('[data-open-logout]');
 
-    if (dialog) {
-      triggers.forEach((btn) => {
-        btn.addEventListener('click', () => dialog.showModal());
+      if (dialog) {
+        triggers.forEach((btn) => {
+          btn.addEventListener('click', () => dialog.showModal());
+        });
+
+        cancelBtn?.addEventListener('click', () => dialog.close());
+
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+
+      // Resposta visual imediata (<16ms) ao tocar em qualquer aba do menu inferior ou lateral
+      const mobileLinks = document.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav]');
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileLinks.forEach((l) => {
+            l.classList.remove('text-bosco', 'font-bold', 'bg-bosco-soft/80');
+            l.classList.add('text-stone-500', 'font-medium');
+          });
+          link.classList.remove('text-stone-500', 'font-medium');
+          link.classList.add('text-bosco', 'font-bold', 'bg-bosco-soft/80');
+        });
       });
 
-      cancelBtn?.addEventListener('click', () => dialog.close());
-
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) dialog.close();
+      const desktopLinks = document.querySelectorAll<HTMLAnchorElement>('[data-desktop-nav]');
+      desktopLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          desktopLinks.forEach((l) => {
+            l.classList.remove('bg-bosco', 'text-white', 'shadow-xs');
+            l.classList.add('text-stone-700');
+          });
+          link.classList.remove('text-stone-700');
+          link.classList.add('bg-bosco', 'text-white', 'shadow-xs');
+        });
       });
     }
+
+    document.addEventListener('astro:page-load', setupAppShell);
   </script>
 </BaseLayout>

@@ -19,18 +19,19 @@ import {
 const greeting = getItalianGreeting();
 const frase = getFraseDoDia();
 
-const grammaticaLessons = (await getCollection('grammatica')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const viaggioLessons = (await getCollection('viaggio')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const quizzes = await getCollection('quizzes');
+const [rawGrammatica, rawViaggio, quizzes] = await Promise.all([
+  getCollection('grammatica'),
+  getCollection('viaggio'),
+  getCollection('quizzes'),
+]);
+
+const grammaticaLessons = rawGrammatica.sort((a, b) => a.data.order - b.data.order);
+const viaggioLessons = rawViaggio.sort((a, b) => a.data.order - b.data.order);
 
 const user = Astro.locals.user;
 const supabase = Astro.locals.supabase;
-const userName = Astro.locals.profile?.display_name ?? 'Adriana';
-const pendingReviews = Astro.locals.pendingReviews ?? 0;
+let userName = 'Adriana';
+let pendingReviews = 0;
 
 let completedSlugs = new Set<string>();
 let nextActionCard: {
@@ -44,7 +45,8 @@ let totalNotes = 0;
 let isFirstVisit = true;
 
 if (user && supabase) {
-  const [progressRes, attemptsRes, notesRes] = await Promise.all([
+  const [shell, progressRes, attemptsRes, notesRes] = await Promise.all([
+    Astro.locals.shellPromise,
     supabase
       .from('lesson_progress')
       .select('lesson_slug, track, completed, last_accessed_at')
@@ -59,6 +61,9 @@ if (user && supabase) {
       .select('id', { count: 'exact', head: true })
       .eq('user_id', user.id),
   ]);
+
+  userName = shell?.profile?.display_name ?? 'Adriana';
+  pendingReviews = shell?.pendingReviews ?? 0;
 
   const rows = progressRes.data ?? [];
   totalAttempts = attemptsRes.count ?? 0;
