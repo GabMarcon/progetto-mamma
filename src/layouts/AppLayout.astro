@@ -254,38 +254,38 @@ const mobileNavItems = navItems.filter(
         <slot />
       </div>
     </main>
-
-    <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (bg-white sólido + resposta visual instantânea ao toque) -->
-    <nav
-      class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-stone-200 px-1 py-1.5"
-      aria-label="Navegação inferior"
-    >
-      <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
-        {
-          mobileNavItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                href={item.href}
-                data-astro-prefetch="tap"
-                data-mobile-nav
-                class:list={[
-                  'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors active:scale-95',
-                  isActive
-                    ? 'text-bosco font-bold bg-bosco-soft/80'
-                    : 'text-stone-500 font-medium',
-                ]}
-              >
-                <Icon className="w-5 h-5 mb-0.5" />
-                <span class="text-[11px] leading-tight truncate">{item.mobileLabel}</span>
-              </a>
-            );
-          })
-        }
-      </div>
-    </nav>
   </div>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE (fora do container flex + translate3d + safe-area) -->
+  <nav
+    class="mobile-bottom-nav lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-stone-200 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] px-1 pt-1.5"
+    aria-label="Navegação inferior"
+  >
+    <div class="grid grid-cols-5 gap-0.5 max-w-md mx-auto">
+      {
+        mobileNavItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              href={item.href}
+              data-astro-prefetch="tap"
+              data-mobile-nav
+              class:list={[
+                'flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors active:scale-95',
+                isActive
+                  ? 'text-bosco font-bold bg-bosco-soft/80'
+                  : 'text-stone-500 font-medium',
+              ]}
+            >
+              <Icon className="w-5 h-5 mb-0.5" />
+              <span class="text-[11px] leading-tight truncate">{item.mobileLabel}</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </nav>
 
   <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA (EVITA CLIQUE ACIDENTAL) -->
   <dialog
