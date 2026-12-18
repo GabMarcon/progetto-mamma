@@ -15,8 +15,8 @@
       "options": [
         "Mi piace molto, ma è un po' stretta. Avete una taglia più grande?",
         "È troppo salata, vorrei dell'acqua naturale.",
-        "A che ora parte il prossimo treno?",
-        "Ho mal di gola da ieri."
+        "Ho mal di gola da ieri.",
+        "A che ora parte il prossimo treno?"
       ],
       "answer": "Mi piace molto, ma è un po' stretta. Avete una taglia più grande?",
       "explanation": "<b>È un po' stretta</b> = está um pouco apertado (concordando com <i>la giacca</i>); <b>una taglia più grande</b> = um tamanho maior!"
@@ -27,10 +27,10 @@
       "prompt": "Em italiano, usamos 'la taglia' para o tamanho de roupas. E qual palavra usamos para o tamanho de sapatos/calçados?",
       "italianAudio": "Scusi, avete queste scarpe nel numero trentotto?",
       "options": [
-        "Il numero (ex.: porto il numero 38)",
-        "Il peso",
         "Il binario",
-        "Lo scontrino"
+        "Lo scontrino",
+        "Il numero (ex.: porto il numero 38)",
+        "Il peso"
       ],
       "answer": "Il numero (ex.: porto il numero 38)",
       "explanation": "Assim como em português, roupas têm <b>taglia</b> e calçados têm <b>numero</b> (dica: o calçado na Itália costuma ser 1 a 2 números acima do Brasil — o 36 BR geralmente é 37 ou 38 EU!)."
@@ -39,7 +39,14 @@
       "id": "viaggio-shop-3",
       "type": "word_order",
       "promptPt": "Posso experimentar isto? Onde fica o provador?",
-      "words": ["Posso", "provare", "questo?", "Dov'è", "il", "camerino?"],
+      "words": [
+        "Posso",
+        "provare",
+        "questo?",
+        "Dov'è",
+        "il",
+        "camerino?"
+      ],
       "answerIt": "Posso provare questo? Dov'è il camerino?",
       "explanation": "<b>Provare</b> = experimentar; <b>il camerino</b> = o provador."
     },
@@ -50,10 +57,10 @@
       "audioTextIt": "Signora, ha qualche allergia ai farmaci? Prenda una compressa dopo mangiato.",
       "transcriptPt": "Senhora, tem alguma alergia a medicamentos? Tome um comprimido depois de comer.",
       "options": [
-        "Ela pergunta se você tem alergia a remédios e orienta tomar 1 comprimido após comer.",
+        "Ela informa que a farmácia vai fechar em cinco minutos.",
         "Ela diz que só pode vender o produto com receita médica hospitalar.",
-        "Ela recomenda tomar 3 comprimidos em jejum pela manhã.",
-        "Ela informa que a farmácia vai fechar em cinco minutos."
+        "Ela pergunta se você tem alergia a remédios e orienta tomar 1 comprimido após comer.",
+        "Ela recomenda tomar 3 comprimidos em jejum pela manhã."
       ],
       "answer": "Ela pergunta se você tem alergia a remédios e orienta tomar 1 comprimido após comer.",
       "explanation": "<b>Allergia ai farmaci</b> = alergia a medicamentos; <b>una compressa dopo mangiato (ou dopo i pasti)</b> = um comprimido após comer."
@@ -67,9 +74,9 @@
       "speakerLinePt": "São cento e dez euros no total. Paga com cartão?",
       "options": [
         "Sì, con carta! Fate anche il modulo per il Tax Free? Ho qui il passaporto.",
-        "No, vorrei convalidare il biglietto del treno.",
+        "Sempre dritto fino alla piazza.",
         "C'è la colazione inclusa nel prezzo?",
-        "Sempre dritto fino alla piazza."
+        "No, vorrei convalidare il biglietto del treno."
       ],
       "answer": "Sì, con carta! Fate anche il modulo per il Tax Free? Ho qui il passaporto.",
       "explanation": "Pedir <b>Fate il modulo per il Tax Free?</b> antes de fechar o pagamento garante seu formulário para recuperar parte do IVA no aeroporto!"
@@ -80,10 +87,10 @@
       "prompt": "Qual é o número telefônico único e gratuito de emergência em toda a Itália (e União Europeia) para ambulância, polícia ou bombeiros?",
       "italianAudio": "In caso di emergenza chiamate subito il centododici.",
       "options": [
-        "112",
-        "911",
         "190",
-        "0800"
+        "911",
+        "0800",
+        "112"
       ],
       "answer": "112",
       "explanation": "O <b>112</b> (*Numero Unico di Emergenza*) funciona gratuitamente de qualquer celular na Itália e atende também em inglês/espanhol caso necessário."

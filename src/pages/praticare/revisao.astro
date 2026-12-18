@@ -97,6 +97,7 @@ if (user && supabase) {
         title="Caderno de Revisão"
         backHref="/praticare"
         backLabel="Voltar aos Quizzes"
+        initialSeed={Math.floor(Math.random() * 1_000_000) + 1}
         questions={reviewQuestions}
       />
     )

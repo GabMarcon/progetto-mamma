@@ -9,7 +9,16 @@
       "id": "viaggio-hotel-1",
       "type": "word_order",
       "promptPt": "Bom dia! Tenho uma reserva em nome de Adriana.",
-      "words": ["Buongiorno!", "Ho", "una", "prenotazione", "a", "nome", "di", "Adriana."],
+      "words": [
+        "Buongiorno!",
+        "Ho",
+        "una",
+        "prenotazione",
+        "a",
+        "nome",
+        "di",
+        "Adriana."
+      ],
       "answerIt": "Buongiorno! Ho una prenotazione a nome di Adriana.",
       "explanation": "A expressão padrão em qualquer hotel ou restaurante italiano é <b>a nome di...</b> ('em nome de...')."
     },
@@ -21,9 +30,9 @@
       "transcriptPt": "O seu quarto é o 302, no terceiro andar. O café da manhã é servido das sete às dez.",
       "options": [
         "Quarto 302 no 3º andar, com café da manhã das 7h às 10h.",
-        "Quarto 203 no térreo, sem café da manhã incluído.",
         "O quarto só estará disponível depois das 19h.",
-        "A senha do Wi-Fi é 302710."
+        "A senha do Wi-Fi é 302710.",
+        "Quarto 203 no térreo, sem café da manhã incluído."
       ],
       "answer": "Quarto 302 no 3º andar, com café da manhã das 7h às 10h.",
       "explanation": "<b>Trecentodue</b> = 302; <b>terzo piano</b> = 3º andar; <b>la colazione</b> = café da manhã!"
@@ -36,8 +45,8 @@
       "speakerLineIt": "Tutto a posto con il check-out, signora Adriana. A che ora parte il vostro treno?",
       "speakerLinePt": "Tudo certo com o check-out, senhora Adriana. A que horas parte o trem de vocês?",
       "options": [
-        "Alle sedici! Possiamo lasciare le valigie nel deposito bagagli fino alle tre?",
         "Vorrei cambiare camera adesso, per favore.",
+        "Alle sedici! Possiamo lasciare le valigie nel deposito bagagli fino alle tre?",
         "Acqua naturale e due cappuccini.",
         "Giri a sinistra dopo il ponte."
       ],
@@ -50,10 +59,10 @@
       "prompt": "No check-out, o hotel cobra alguns euros por diária e por pessoa referentes à 'Tassa di soggiorno'. Do que se trata?",
       "italianAudio": "La tassa di soggiorno è richiesta dal comune.",
       "options": [
-        "É o imposto municipal oficial de turismo cobrado pelas prefeituras italianas.",
+        "É a gorjeta obrigatória da camareira.",
         "É uma multa por usar o elevador.",
         "É a cobrança pelo uso do Wi-Fi.",
-        "É a gorjeta obrigatória da camareira."
+        "É o imposto municipal oficial de turismo cobrado pelas prefeituras italianas."
       ],
       "answer": "É o imposto municipal oficial de turismo cobrado pelas prefeituras italianas.",
       "explanation": "A <b>tassa di soggiorno</b> é a taxa turística municipal oficial (varia conforme a cidade e a categoria do hotel, geralmente entre €3 e €7 por noite)."
@@ -67,9 +76,9 @@
       "speakerLinePt": "Recepção, boa noite! Como posso ajudá-la?",
       "options": [
         "Buonasera! Potremmo avere un cuscino e un asciugamano in più in camera, per favore?",
-        "Vorrei due biglietti per il Colosseo.",
+        "Fate il modulo Tax Free?",
         "Dov'è il binario nove?",
-        "Fate il modulo Tax Free?"
+        "Vorrei due biglietti per il Colosseo."
       ],
       "answer": "Buonasera! Potremmo avere un cuscino e un asciugamano in più in camera, per favore?",
       "explanation": "<b>Un cuscino</b> = um travesseiro; <b>un asciugamano</b> = uma toalha; <b>in più</b> = a mais / extra!"
@@ -80,9 +89,9 @@
       "prompt": "No elevador de um hotel italiano, qual botão normalmente leva de volta ao nível da rua (recepção/térreo)?",
       "italianAudio": "Scendiamo al piano terra per uscire.",
       "options": [
-        "Botão '0' ou 'T' (Piano Terra), pois o botão '1' é o primeiro andar acima do térreo.",
-        "Sempre o botão '1'.",
         "Botão 'S' (Soffitta).",
+        "Sempre o botão '1'.",
+        "Botão '0' ou 'T' (Piano Terra), pois o botão '1' é o primeiro andar acima do térreo.",
         "Botão 'C' (Camera)."
       ],
       "answer": "Botão '0' ou 'T' (Piano Terra), pois o botão '1' é o primeiro andar acima do térreo.",

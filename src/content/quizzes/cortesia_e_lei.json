@@ -13,10 +13,10 @@
       "speakerLineIt": "Buongiorno, signora! Prego, desidera qualcosa in particolare?",
       "speakerLinePt": "Bom dia, senhora! Pois não, deseja algo em especial?",
       "options": [
-        "Buongiorno! Do solo un'occhiata, grazie.",
         "Ciao! Voglio vedere questo.",
-        "Buonanotte! Scusa, quanto costa?",
-        "Prego! Arrivederci."
+        "Buongiorno! Do solo un'occhiata, grazie.",
+        "Prego! Arrivederci.",
+        "Buonanotte! Scusa, quanto costa?"
       ],
       "answer": "Buongiorno! Do solo un'occhiata, grazie.",
       "explanation": "<b>Buongiorno! Do solo un'occhiata, grazie</b> ('Bom dia! Estou só dando uma olhadinha, obrigada') é a resposta mais natural, simpática e educada nas lojas italianas."
@@ -25,7 +25,14 @@
       "id": "viaggio-cortesia-2",
       "type": "word_order",
       "promptPt": "Com licença, pode me ajudar, por favor? (usando o tratamento formal 'Lei')",
-      "words": ["Mi", "scusi,", "può", "aiutarmi,", "per", "favore?"],
+      "words": [
+        "Mi",
+        "scusi,",
+        "può",
+        "aiutarmi,",
+        "per",
+        "favore?"
+      ],
       "answerIt": "Mi scusi, può aiutarmi, per favore?",
       "explanation": "Com desconhecidos usamos <b>Mi scusi</b> (formal, em vez de 'scusa') e o verbo na 3ª pessoa <b>può</b> ('o senhor/a senhora pode')."
     },
@@ -36,10 +43,10 @@
       "audioTextIt": "Permesso, signora! Devo scendere alla prossima fermata.",
       "transcriptPt": "Com licença, senhora! Preciso descer na próxima parada.",
       "options": [
-        "Ela está pedindo passagem para descer na próxima parada.",
         "Ela está perguntando onde fica o vagão-restaurante.",
         "Ela está conferindo se o seu bilhete foi validado.",
-        "Ela está oferecendo ajuda com a sua mala."
+        "Ela está oferecendo ajuda com a sua mala.",
+        "Ela está pedindo passagem para descer na próxima parada."
       ],
       "answer": "Ela está pedindo passagem para descer na próxima parada.",
       "explanation": "<b>Permesso!</b> é a palavra padrão para pedir passagem física em lugares cheios, seguida de <i>devo scendere alla prossima fermata</i> ('preciso descer na próxima parada')."
@@ -50,10 +57,10 @@
       "prompt": "São 18h00 em Roma e você entra em uma trattoria para perguntar sobre uma reserva. Qual cumprimento é o mais adequado?",
       "italianAudio": "Buonasera! Abbiamo una prenotazione per due.",
       "options": [
-        "Buonasera!",
+        "Ciao ragazzi!",
         "Buonanotte!",
-        "Buon mattino!",
-        "Ciao ragazzi!"
+        "Buonasera!",
+        "Buon mattino!"
       ],
       "answer": "Buonasera!",
       "explanation": "A partir do fim da tarde (~16h–17h), os italianos usam <b>Buonasera!</b> ao chegar. Lembre-se: <i>Buonanotte</i> só se usa ao ir dormir!"
@@ -66,10 +73,10 @@
       "speakerLineIt": "Grazie mille per l'aiuto, è stato gentilissimo!",
       "speakerLinePt": "Muito obrigada pela ajuda, foi gentilíssimo!",
       "options": [
+        "Ele provavelmente responderá: 'In ritardo di dieci minuti.'",
         "Ele provavelmente responderá: 'Prego, si figuri! Buona passeggiata!'",
-        "Ele provavelmente responderá: 'Permesso, devo uscire!'",
         "Ele provavelmente responderá: 'Mi scusi, quanto costa?'",
-        "Ele provavelmente responderá: 'In ritardo di dieci minuti.'"
+        "Ele provavelmente responderá: 'Permesso, devo uscire!'"
       ],
       "answer": "Ele provavelmente responderá: 'Prego, si figuri! Buona passeggiata!'",
       "explanation": "<b>Prego, si figuri!</b> ('De nada, imagina!') é uma das respostas mais elegantes e frequentes na Itália quando alguém agradece."
@@ -78,7 +85,14 @@
       "id": "viaggio-cortesia-6",
       "type": "word_order",
       "promptPt": "Pode falar mais devagar, por favor?",
-      "words": ["Può", "parlare", "più", "lentamente,", "per", "favore?"],
+      "words": [
+        "Può",
+        "parlare",
+        "più",
+        "lentamente,",
+        "per",
+        "favore?"
+      ],
       "answerIt": "Può parlare più lentamente, per favore?",
       "explanation": "Frase salvadora para quando um italiano falar rápido demais: <b>Può parlare più lentamente, per favore?</b>"
     }

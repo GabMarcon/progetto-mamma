@@ -11,10 +11,10 @@
       "prompt": "Se você chegar ao balcão de um bar italiano e quiser um café espresso tradicional curto, como os italianos pedem?",
       "italianAudio": "Buongiorno! Un caffè al banco, per favore.",
       "options": [
-        "Un caffè, per favore.",
+        "Un brodo caldo, per favore.",
         "Un caffè latte grande, per favore.",
-        "Una caffettiera intera, per favore.",
-        "Un brodo caldo, per favore."
+        "Un caffè, per favore.",
+        "Una caffettiera intera, per favore."
       ],
       "answer": "Un caffè, per favore.",
       "explanation": "Na Itália, o padrão absoluto é o espresso: basta dizer <b>Un caffè, per favore</b>! Se quiser mais fraco/longo como o coado, peça <i>un caffè americano</i> ou <i>un caffè lungo</i>."
@@ -27,10 +27,10 @@
       "speakerLineIt": "Buongiorno, signora! Può fare prima lo scontrino alla cassa qui a destra, grazie!",
       "speakerLinePt": "Bom dia, senhora! Pode tirar primeiro o comprovante no caixa aqui à direita, obrigado!",
       "options": [
+        "Mi porta il conto al tavolo?",
         "Certo! Vado a pagare alla cassa e torno subito.",
-        "No grazie, preferisco il cono senza panna.",
         "Il treno parte dal binario tre.",
-        "Mi porta il conto al tavolo?"
+        "No grazie, preferisco il cono senza panna."
       ],
       "answer": "Certo! Vado a pagare alla cassa e torno subito.",
       "explanation": "Muito comum nos bares tradicionais: você diz o que vai tomar e paga primeiro no caixa (<b>alla cassa</b>), recebe o recibo (<b>lo scontrino</b>) e o apresenta no balcão!"
@@ -44,8 +44,8 @@
       "speakerLinePt": "Pois não, senhora! Prefere casquinha ou potinho? E quais sabores?",
       "options": [
         "Una coppetta piccola con pistacchio e fragola, per favore.",
-        "Vorrei un primo piatto di pasta al burro.",
         "Due biglietti per il vaporetto, grazie.",
+        "Vorrei un primo piatto di pasta al burro.",
         "Cerco una taglia più grande."
       ],
       "answer": "Una coppetta piccola con pistacchio e fragola, per favore.",
@@ -58,10 +58,10 @@
       "audioTextIt": "Ecco pistacchio e nocciola! Gradisce anche un po' di panna montata sopra?",
       "transcriptPt": "Aqui estão pistache e avelã! Aceita também um pouco de chantilly batido por cima?",
       "options": [
-        "Ele está oferecendo chantilly fresco (panna) por cima do gelato.",
         "Ele está avisando que o sabor pistache acabou.",
-        "Ele está perguntando se você quer café quente junto.",
-        "Ele está dizendo que só aceita pagamento em dinheiro."
+        "Ele está oferecendo chantilly fresco (panna) por cima do gelato.",
+        "Ele está dizendo que só aceita pagamento em dinheiro.",
+        "Ele está perguntando se você quer café quente junto."
       ],
       "answer": "Ele está oferecendo chantilly fresco (panna) por cima do gelato.",
       "explanation": "<b>Panna (montata) sopra</b> é o delicioso chantilly fresco artesanal batido na hora — diga <i>Sì, volentieri!</i> se quiser experimentar!"
@@ -70,7 +70,18 @@
       "id": "viaggio-bar-5",
       "type": "word_order",
       "promptPt": "Gostaria de um cappuccino e um croissant com creme, por favor.",
-      "words": ["Vorrei", "un", "cappuccino", "e", "un", "cornetto", "alla", "crema,", "per", "favore."],
+      "words": [
+        "Vorrei",
+        "un",
+        "cappuccino",
+        "e",
+        "un",
+        "cornetto",
+        "alla",
+        "crema,",
+        "per",
+        "favore."
+      ],
       "answerIt": "Vorrei un cappuccino e un cornetto alla crema, per favore.",
       "explanation": "No centro-sul (Roma/Florença) chama-se <b>cornetto</b>; no norte (Milão/Veneza) você também ouvirá muito <b>brioche</b> para o croissant do café da manhã!"
     },
@@ -80,10 +91,10 @@
       "prompt": "Qual é a diferença principal entre consumir 'al banco' e 'al tavolo' nas cafeterias de praças turísticas?",
       "italianAudio": "Prendiamo il caffè al banco come fanno gli italiani!",
       "options": [
-        "Al banco (em pé no balcão) é mais rápido e bem mais econômico que sentar al tavolo com serviço de garçom.",
         "Al banco só funciona depois das 20h00.",
         "Al tavolo é proibido pedir cappuccino.",
-        "Não existe nenhuma diferença de atendimento ou preço."
+        "Não existe nenhuma diferença de atendimento ou preço.",
+        "Al banco (em pé no balcão) é mais rápido e bem mais econômico que sentar al tavolo com serviço de garçom."
       ],
       "answer": "Al banco (em pé no balcão) é mais rápido e bem mais econômico que sentar al tavolo com serviço de garçom.",
       "explanation": "Sempre confira as duas colunas de preço do cardápio (<b>Banco</b> vs. <b>Tavolo</b>) — em lugares famosos como Piazza San Marco, sentar à mesa inclui música ao vivo e serviço completo!"

@@ -13,10 +13,10 @@
       "speakerLineIt": "Buongiorno. Qual è il motivo del Suo viaggio e quanto tempo rimane in Italia?",
       "speakerLinePt": "Bom dia. Qual é o motivo da sua viagem e quanto tempo permanece na Itália?",
       "options": [
-        "Sono qui per turismo, in vacanza. Rimango due settimane.",
-        "Cerco il nastro numero quattro per la valigia.",
         "Vorrei un biglietto di sola andata per Venezia.",
-        "Nulla da dichiarare, grazie."
+        "Nulla da dichiarare, grazie.",
+        "Sono qui per turismo, in vacanza. Rimango due settimane.",
+        "Cerco il nastro numero quattro per la valigia."
       ],
       "answer": "Sono qui per turismo, in vacanza. Rimango due settimane.",
       "explanation": "Responde exatamente às duas perguntas com clareza: <b>Sono qui per turismo, in vacanza</b> (motivo) e <b>Rimango due settimane</b> (duração)."
@@ -42,10 +42,10 @@
       "audioTextIt": "Buongiorno, signora! A quale albergo dobbiamo andare in centro?",
       "transcriptPt": "Bom dia, senhora! Para qual hotel precisamos ir no centro?",
       "options": [
-        "Ele está perguntando para qual hotel no centro vocês vão.",
+        "Ele está pedindo para pesar a sua bagagem de mão.",
         "Ele está dizendo que não aceita cartão de crédito.",
         "Ele está informando que o trem Leonardo Express atrasou.",
-        "Ele está pedindo para pesar a sua bagagem de mão."
+        "Ele está perguntando para qual hotel no centro vocês vão."
       ],
       "answer": "Ele está perguntando para qual hotel no centro vocês vão.",
       "explanation": "<b>Albergo</b> é a palavra italiana tradicional para 'hotel' (junto com <i>hotel</i>). <i>A quale albergo dobbiamo andare?</i> = 'Para qual hotel devemos ir?'."
@@ -54,7 +54,17 @@
       "id": "viaggio-aero-4",
       "type": "word_order",
       "promptPt": "Tenho a reserva do hotel e a passagem de volta.",
-      "words": ["Ho", "la", "prenotazione", "dell'albergo", "e", "il", "biglietto", "di", "ritorno."],
+      "words": [
+        "Ho",
+        "la",
+        "prenotazione",
+        "dell'albergo",
+        "e",
+        "il",
+        "biglietto",
+        "di",
+        "ritorno."
+      ],
       "answerIt": "Ho la prenotazione dell'albergo e il biglietto di ritorno.",
       "explanation": "Vocabulário-chave de viagem: <b>prenotazione</b> (reserva) e <b>biglietto di ritorno</b> (passagem de volta)."
     },
@@ -66,9 +76,9 @@
       "speakerLineIt": "Buongiorno! Quanti biglietti per il Leonardo Express verso Roma Termini?",
       "speakerLinePt": "Bom dia! Quantos bilhetes para o Leonardo Express rumo a Roma Termini?",
       "options": [
+        "Il mio bagaglio non è arrivato sul nastro.",
         "Due biglietti, per favore. Posso pagare con carta?",
         "Vorrei una camera matrimoniale per tre notti.",
-        "Il mio bagaglio non è arrivato sul nastro.",
         "Giri a destra al semaforo."
       ],
       "answer": "Due biglietti, per favore. Posso pagare con carta?",
@@ -80,10 +90,10 @@
       "prompt": "Na saída da alfândega (Dogana), você não traz mercadorias comerciais nem valores acima do limite. Por qual corredor deve passar?",
       "italianAudio": "Passiamo dall'uscita verde: nulla da dichiarare.",
       "options": [
-        "Nulla da dichiarare",
         "Merci da dichiarare",
+        "Solo Personale Autorizzato",
         "Controllo Sicurezza",
-        "Solo Personale Autorizzato"
+        "Nulla da dichiarare"
       ],
       "answer": "Nulla da dichiarare",
       "explanation": "<b>Nulla da dichiarare</b> significa 'Nada a declarar' (corredor verde de saída livre)."

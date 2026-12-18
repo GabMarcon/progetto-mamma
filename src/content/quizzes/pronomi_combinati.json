@@ -10,7 +10,12 @@
       "type": "multiple_choice",
       "prompt": "Hai comprato le cartoline per la famiglia? — Sì, ______ ho comprate stamattina!",
       "italianAudio": "Sì, le ho comprate stamattina!",
-      "options": ["le", "li", "la", "gli"],
+      "options": [
+        "le",
+        "la",
+        "gli",
+        "li"
+      ],
       "answer": "le",
       "explanation": "<i>Le cartoline</i> é feminino plural, logo o pronome direto é <b>le</b> (e o particípio concorda: <i>comprate</i>!)."
     },
@@ -19,7 +24,12 @@
       "type": "multiple_choice",
       "prompt": "Il cameriere non ha ancora portato il menù: ______ chiediamo subito?",
       "italianAudio": "Il cameriere non ha ancora portato il menù: glielo chiediamo subito?",
-      "options": ["glielo", "me lo", "gli lo", "le lo"],
+      "options": [
+        "me lo",
+        "gli lo",
+        "glielo",
+        "le lo"
+      ],
       "answer": "glielo",
       "explanation": "<i>Chiedere qualcosa (lo = il menù) a qualcuno (gli = al cameriere)</i>: <b>gli + lo</b> fundem-se em uma palavra única: <b>glielo</b>!"
     },
@@ -27,7 +37,15 @@
       "id": "pronomi-3",
       "type": "word_order",
       "promptPt": "Este tiramisù é ótimo, eu o recomendo para você! (usando te + lo)",
-      "words": ["Questo", "tiramisù", "è", "ottimo,", "te", "lo", "consiglio!"],
+      "words": [
+        "Questo",
+        "tiramisù",
+        "è",
+        "ottimo,",
+        "te",
+        "lo",
+        "consiglio!"
+      ],
       "answerIt": "Questo tiramisù è ottimo, te lo consiglio!",
       "explanation": "<b>ti + lo</b> transforma-se em <b>te lo</b>: <i>Te lo consiglio!</i> ('Eu o recomendo a você!')."
     },
@@ -39,10 +57,10 @@
       "speakerLineIt": "Vuole che scriva la password del Wi-Fi su un bigliettino?",
       "speakerLinePt": "Quer que eu escreva a senha do Wi-Fi num papelzinho?",
       "options": [
-        "Sì, grazie! Me la può scrivere qui?",
-        "Sì, grazie! Gli li può scrivere?",
+        "Sì, ci vado a piedi.",
         "No, lo ho mangiati ieri.",
-        "Sì, ci vado a piedi."
+        "Sì, grazie! Me la può scrivere qui?",
+        "Sì, grazie! Gli li può scrivere?"
       ],
       "answer": "Sì, grazie! Me la può scrivere qui?",
       "explanation": "<i>La password</i> é feminina singular (<b>la</b>) + para mim (<b>mi → me</b>) = <b>Me la può scrivere?</b>"
@@ -52,7 +70,12 @@
       "type": "multiple_choice",
       "prompt": "Signora Adriana, se desidera un caffè, ______ preparo subito uno caldo!",
       "italianAudio": "Signora Adriana, se desidera un caffè, Le preparo subito uno caldo!",
-      "options": ["Le", "Gli", "Ti", "Lo"],
+      "options": [
+        "Le",
+        "Ti",
+        "Gli",
+        "Lo"
+      ],
       "answer": "Le",
       "explanation": "No tratamento formal (<i>Lei</i>), 'para a senhora' é sempre o pronome indireto <b>Le</b>!"
     },
@@ -63,10 +86,10 @@
       "audioTextIt": "Se vuole questo regalo, glielo impacchetto subito senza costi aggiuntivi.",
       "transcriptPt": "Se quiser este presente, eu o embrulho para a senhora já, sem custos adicionais.",
       "options": [
-        "Ele oferece embrulhar o presente para você imediatamente sem custo extra.",
         "Ele diz que o produto está esgotado no estoque.",
+        "Ele pede que você volte amanhã de manhã.",
         "Ele cobra uma taxa adicional pela embalagem.",
-        "Ele pede que você volte amanhã de manhã."
+        "Ele oferece embrulhar o presente para você imediatamente sem custo extra."
       ],
       "answer": "Ele oferece embrulhar o presente para você imediatamente sem custo extra.",
       "explanation": "<b>Glielo impacchetto</b> = <i>Le (para a senhora) + lo (o presente)</i> → 'eu o embrulho para a senhora'!"

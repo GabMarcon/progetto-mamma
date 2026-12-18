@@ -74,24 +74,25 @@ interface ExerciseEngineProps {
   lessonHref?: string;
   nextStepHref?: string;
   nextStepLabel?: string;
+  initialSeed?: number;
   questions: EngineQuestion[];
 }
 
-function deterministicShuffle(words: string[], seedStr: string): { word: string; idx: number }[] {
-  const indexed = words.map((word, idx) => ({ word, idx }));
-  let seed = 0;
+function seededShuffle<T>(items: T[], seedStr: string, avoidExactOrder = false): { item: T; idx: number }[] {
+  const indexed = items.map((item, idx) => ({ item, idx }));
+  let seed = 2166136261;
   for (let i = 0; i < seedStr.length; i++) {
-    seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+    seed ^= seedStr.charCodeAt(i);
+    seed = Math.imul(seed, 16777619) >>> 0;
   }
   for (let i = indexed.length - 1; i > 0; i--) {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     const j = seed % (i + 1);
     const tmp = indexed[i];
     indexed[i] = indexed[j];
     indexed[j] = tmp;
   }
-  // Evita entregar já na ordem exata
-  if (indexed.length > 1 && indexed.every((item, i) => item.idx === i)) {
+  if (avoidExactOrder && indexed.length > 1 && indexed.every((entry, i) => entry.idx === i)) {
     const tmp = indexed[0];
     indexed[0] = indexed[1];
     indexed[1] = tmp;
@@ -108,8 +109,10 @@ export default function ExerciseEngine({
   lessonHref,
   nextStepHref,
   nextStepLabel,
+  initialSeed = 1,
   questions,
 }: ExerciseEngineProps) {
+  const [attemptSeed, setAttemptSeed] = useState(initialSeed);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [statuses, setStatuses] = useState<('pending' | 'correct' | 'incorrect')[]>(() =>
     questions.map(() => 'pending')
@@ -125,10 +128,22 @@ export default function ExerciseEngine({
 
   const currentQuestion = questions[currentIndex];
 
+  const displayedOptions = useMemo(() => {
+    if (!currentQuestion || currentQuestion.type === 'word_order') return [];
+    return seededShuffle(
+      currentQuestion.options,
+      `${currentQuestion.id}::opt::${attemptSeed}`
+    ).map((entry) => entry.item);
+  }, [attemptSeed, currentQuestion]);
+
   const shuffledWordPool = useMemo(() => {
     if (!currentQuestion || currentQuestion.type !== 'word_order') return [];
-    return deterministicShuffle(currentQuestion.words, currentQuestion.id);
-  }, [currentQuestion]);
+    return seededShuffle(
+      currentQuestion.words,
+      `${currentQuestion.id}::words::${attemptSeed}`,
+      true
+    ).map((entry) => ({ word: entry.item, idx: entry.idx }));
+  }, [attemptSeed, currentQuestion]);
 
   const currentAudioText = useMemo(() => {
     if (!currentQuestion) return '';
@@ -265,9 +280,9 @@ export default function ExerciseEngine({
 
       if (!answered && currentQuestion.type !== 'word_order') {
         const num = Number.parseInt(e.key, 10);
-        if (num >= 1 && num <= currentQuestion.options.length) {
+        if (num >= 1 && num <= displayedOptions.length) {
           e.preventDefault();
-          handleSelectOption(currentQuestion.options[num - 1]);
+          handleSelectOption(displayedOptions[num - 1]);
           return;
         }
       }
@@ -303,6 +318,7 @@ export default function ExerciseEngine({
     answered,
     currentAudioText,
     currentQuestion,
+    displayedOptions,
     finished,
     handleNext,
     handleSelectOption,
@@ -311,6 +327,7 @@ export default function ExerciseEngine({
   ]);
 
   const handleRestart = () => {
+    setAttemptSeed(Math.floor(Math.random() * 1_000_000) + 1);
     setCurrentIndex(0);
     setStatuses(questions.map(() => 'pending'));
     setSelectedOption(null);
@@ -536,7 +553,7 @@ export default function ExerciseEngine({
       {/* OPÇÕES PARA MULTIPLE_CHOICE, DIALOGUE E LISTENING */}
       {currentQuestion.type !== 'word_order' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {currentQuestion.options.map((option, idx) => {
+          {displayedOptions.map((option, idx) => {
             const isThisCorrect = option === currentQuestion.answer;
             const isThisSelected = option === selectedOption;
 

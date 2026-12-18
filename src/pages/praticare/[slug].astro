@@ -50,6 +50,7 @@ if (quiz.data.track === 'viaggio') {
     nextStepLabel = 'Explorar a Cola Prática da Itália';
   }
 }
+const attemptSeed = Math.floor(Math.random() * 1_000_000) + 1;
 ---
 
 <AppLayout title={quiz.data.title} activeSection="praticare">
@@ -71,6 +72,7 @@ if (quiz.data.track === 'viaggio') {
     lessonHref={lessonHref}
     nextStepHref={nextStepHref}
     nextStepLabel={nextStepLabel}
+    initialSeed={attemptSeed}
     questions={quiz.data.questions}
   />
 </AppLayout>

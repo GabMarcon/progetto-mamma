@@ -10,7 +10,12 @@
       "type": "multiple_choice",
       "prompt": "Quante fette di torta desidera, signora? — ______ prendo solo una, grazie!",
       "italianAudio": "Ne prendo solo una, grazie!",
-      "options": ["Ne", "Ci", "La", "Lo"],
+      "options": [
+        "Ci",
+        "Lo",
+        "Ne",
+        "La"
+      ],
       "answer": "Ne",
       "explanation": "Sempre que respondemos com uma quantidade (<i>solo una, due, molte</i>) omitindo o substantivo, usamos obrigatoriamente <b>ne</b>!"
     },
@@ -19,7 +24,12 @@
       "type": "multiple_choice",
       "prompt": "Sei già stata a Firenze? — Sì, ______ sono stata tre anni fa ed è meravigliosa!",
       "italianAudio": "Sì, ci sono stata tre anni fa ed è meravigliosa!",
-      "options": ["ci", "ne", "la", "gli"],
+      "options": [
+        "ci",
+        "la",
+        "gli",
+        "ne"
+      ],
       "answer": "ci",
       "explanation": "Para substituir um lugar já mencionado ('em Florença / lá'), usamos a partícula <b>ci</b>!"
     },
@@ -27,7 +37,16 @@
       "id": "cine-3",
       "type": "word_order",
       "promptPt": "Quanto tempo leva para chegar à estação?",
-      "words": ["Quanto", "tempo", "ci", "vuole", "per", "arrivare", "alla", "stazione?"],
+      "words": [
+        "Quanto",
+        "tempo",
+        "ci",
+        "vuole",
+        "per",
+        "arrivare",
+        "alla",
+        "stazione?"
+      ],
       "answerIt": "Quanto tempo ci vuole per arrivare alla stazione?",
       "explanation": "O verbo pronominal <b>volerci</b> (<i>ci vuole / ci vogliono</i>) indica o tempo necessário para realizar um trajeto ou tarefa."
     },
@@ -39,10 +58,10 @@
       "speakerLineIt": "La focaccia al rosmarino è appena sfornata! Quanta ne vuole?",
       "speakerLinePt": "A focaccia de alecrim acabou de sair do forno! Quanto (dela) a senhora quer?",
       "options": [
-        "Ne vorrei due pezzi per portare via, grazie!",
+        "Gli vorrei portare via!",
         "Ci vorrei due pezzi, grazie!",
         "Lo vorrei due, grazie!",
-        "Gli vorrei portare via!"
+        "Ne vorrei due pezzi per portare via, grazie!"
       ],
       "answer": "Ne vorrei due pezzi per portare via, grazie!",
       "explanation": "A própria pergunta já dá a pista (<i>Quanta <b>ne</b> vuole?</i>) → resposta com quantidade: <b>Ne vorrei due pezzi!</b> (<i>per portare via</i> = para viagem)."
@@ -54,10 +73,10 @@
       "audioTextIt": "Abbiamo visitato il Duomo stamattina: tu che ne pensi?",
       "transcriptPt": "Visitamos o Duomo hoje de manhã: o que você acha disso?",
       "options": [
+        "Ela está dizendo que não gostou do passeio.",
         "Ela está perguntando a sua opinião sobre a visita ao Duomo ('o que você acha disso?').",
-        "Ela está perguntando quantos ingressos vocês compraram.",
         "Ela está perguntando onde fica a entrada do Duomo.",
-        "Ela está dizendo que não gostou do passeio."
+        "Ela está perguntando quantos ingressos vocês compraram."
       ],
       "answer": "Ela está perguntando a sua opinião sobre a visita ao Duomo ('o que você acha disso?').",
       "explanation": "<b>Che ne pensi?</b> (ou formalmente <i>Che ne pensa?</i>) significa 'O que você acha disso / a respeito disso?' (<i>pensare di qualcosa → ne</i>)."
@@ -67,7 +86,12 @@
       "type": "multiple_choice",
       "prompt": "Da Roma a Firenze col treno veloce non ______ molto: circa un'ora e mezza!",
       "italianAudio": "Da Roma a Firenze col treno veloce non ci vuole molto: circa un'ora e mezza!",
-      "options": ["ci vuole", "ne vuole", "la vuole", "si hanno"],
+      "options": [
+        "la vuole",
+        "ne vuole",
+        "si hanno",
+        "ci vuole"
+      ],
       "answer": "ci vuole",
       "explanation": "<b>Non ci vuole molto</b> = 'Não leva muito tempo'. Expressão super natural do cotidiano italiano!"
     }
